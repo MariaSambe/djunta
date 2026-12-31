@@ -139,12 +139,11 @@
   .path-panel{border:1px solid rgba(246,239,225,.25); border-radius:var(--radius); padding:22px 26px; margin-top:18px; background:rgba(0,0,0,.18)}
   .path-panel p{margin:0; color:var(--on-green-muted); max-width:680px}
   .path-panel strong{color:var(--on-green)}
-  .origin-cards{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:44px}
+  .origin-cards{display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:44px}
   .origin-card{background:var(--surface); color:var(--ink); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column}
   .origin-top{height:110px; position:relative}
   .origin-top.gb{background:repeating-linear-gradient(45deg,var(--green-soft) 0 18px,var(--gold) 18px 30px,var(--terra) 30px 42px)}
   .origin-top.cv{background:repeating-linear-gradient(-45deg,#1d4e6b 0 18px,var(--gold-light) 18px 30px,#8a3324 30px 42px)}
-  .origin-top.ao{background:repeating-linear-gradient(45deg,#7a2e1d 0 18px,#241a05 18px 30px,var(--gold) 30px 42px)}
   .origin-top .badge{position:absolute; top:14px; left:14px; background:var(--green-deep); color:var(--gold-light); font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:6px 12px; border-radius:999px}
   .origin-body{padding:22px 24px 26px; display:flex; flex-direction:column; gap:8px; flex:1}
   .origin-body h3{font-size:26px}
@@ -312,7 +311,6 @@
   .country-nav a[aria-current="true"]{background:var(--green); color:var(--gold-light)}
   @media (max-width:640px){ .country-nav{margin-left:0} .country-nav a{padding:8px 9px; font-size:14px} }
   .view-end{padding:0 0 clamp(52px,9vw,80px); text-align:center}
-  .next-country.ao{background:linear-gradient(180deg,#7a2e1d,#4a1c10)}
 </style>
 </head>
 <body>
@@ -448,8 +446,8 @@
     </div>
     <div class="path-panel" id="path-panel" aria-live="polite"></div>
 
-    <h3 style="font-size:clamp(24px,4vw,32px); margin-top:52px">As primeiras origens</h3>
-    <p class="lede" style="margin-top:10px">Começamos onde há acesso real e quem possa ensinar e rever. Depois, país a país, cultura a cultura. A Guiné-Bissau já está aberta logo a seguir, nesta mesma página: desce e vês o kriol e as etnias, sem precisares de clicar em nada. Os cartões levam-te direto à parte de cada país.</p>
+    <h3 style="font-size:clamp(24px,4vw,32px); margin-top:52px">As duas origens</h3>
+    <p class="lede" style="margin-top:10px">São duas origens, e ficam por aqui: Guiné-Bissau e Cabo Verde. Para não dispersar nem prometer o que pode não cumprir, a Djunta faz estes dois países a sério, onde há acesso real e quem possa ensinar e rever. A Guiné-Bissau já está aberta logo a seguir, nesta mesma página: desce e vês o kriol e as etnias, sem precisares de clicar em nada. Os cartões levam-te direto à parte de cada país.</p>
     <div class="origin-cards">
       <a class="origin-card" href="#/guine-bissau" aria-label="Entrar em Guiné-Bissau">
         <div class="origin-top gb"><span class="badge">Em construção · primeiro</span></div>
@@ -467,15 +465,6 @@
           <p>Uma diáspora enorme espalhada pela Europa. Ilha a ilha, com quem lá vive a contar e a ensinar.</p>
           <div class="tags"><span class="tag">Ilha a ilha</span><span class="tag">Crioulo cabo-verdiano</span></div>
         <span class="origin-enter">Entrar em Cabo Verde →</span>
-        </div>
-      </a>
-      <a class="origin-card" href="#/angola" aria-label="Entrar em Angola">
-        <div class="origin-top ao"><span class="badge">Em construção</span></div>
-        <div class="origin-body">
-          <h3>Angola</h3>
-          <p>Começar pelas línguas e pelas culturas, nomeadas uma a uma — nunca “Angola” como um bloco só.</p>
-          <div class="tags"><span class="tag">Línguas e culturas</span><span class="tag">Com revisores locais</span></div>
-        <span class="origin-enter">Entrar em Angola →</span>
         </div>
       </a>
     </div>
@@ -498,7 +487,7 @@
   <div class="wrap">
     <p class="kicker">Primeira origem · em construção</p>
     <h2 id="guine-titulo">Guiné-Bissau, primeiro</h2>
-    <p class="lede" style="margin-top:14px">Começamos onde a história da fundadora começa: um país pequeno da África Ocidental, o pai balanta nascido em Bissau e uma família do outro lado da língua. É aqui que a Djunta aprende a fazer bem — antes de ir a qualquer outro país.</p>
+    <p class="lede" style="margin-top:14px">Começamos onde a história da fundadora começa: um país pequeno da África Ocidental, o pai balanta nascido em Bissau e uma família do outro lado da língua. É aqui que a Djunta aprende a fazer bem, antes de atravessar para Cabo Verde, a segunda origem.</p>
 
     <div class="facts">
       <div class="fact">
@@ -837,7 +826,7 @@
       </div>
       <div class="principle">
         <h3>Quem ensina é quem vive</h3>
-        <p>Conhecimento direto, país a país, através das pessoas que lá vivem — e dos mais velhos, gravados com consentimento antes que as histórias se percam.</p>
+        <p>Conhecimento direto, na Guiné-Bissau e em Cabo Verde, através das pessoas que lá vivem — e dos mais velhos, gravados com consentimento antes que as histórias se percam.</p>
       </div>
       <div class="principle">
         <h3>Rigor e humildade</h3>
@@ -858,7 +847,7 @@
     <div class="help-cards">
       <button class="help-card" data-help="ajudar" aria-pressed="false">
         <h3>Quero ajudar</h3>
-        <p>Programação, design, tradução, divulgação — ou simplesmente partilhar para chegar a outro país e a outra família.</p>
+        <p>Programação, design, tradução, divulgação — ou simplesmente partilhar para chegar a outra família e a outra pessoa à procura das suas raízes.</p>
       </button>
       <button class="help-card" data-help="ensinar" aria-pressed="false">
         <h3>Quero ensinar</h3>
@@ -898,7 +887,7 @@
     <div class="region-chips" style="margin-top:28px">
       <span>Santiago</span><span>Santo Antão</span><span>São Vicente</span><span>Fogo</span><span>Ilha a ilha</span><span>Crioulo cabo-verdiano</span>
     </div>
-    <p class="fineprint" style="color:#cfd8c6">Em construção. Angola e os outros países vêm depois, um de cada vez, cultura a cultura — nunca antes de a origem anterior estar viva com gente real.</p>
+    <p class="fineprint" style="color:#cfd8c6">Em construção. A Djunta fica por estes dois países — Guiné-Bissau primeiro, Cabo Verde a seguir — para fazer bem, sem dispersar nem prometer o que pode não cumprir.</p>
   </div>
 </section>
 
@@ -908,33 +897,6 @@
 
 </div>
 
-<!-- VISTA: ANGOLA -->
-<div class="view" id="view-angola" hidden>
-
-<div class="country-bar">
-    <div class="wrap">
-      <a class="back-link" href="#origens">← Voltar às origens</a>
-    </div>
-  </div>
-
-<!-- ANGOLA, DEPOIS -->
-<section class="next-country ao" id="angola" aria-labelledby="ao-titulo">
-  <div class="wrap">
-    <p class="kicker">Depois · em construção</p>
-    <h2 id="ao-titulo">Depois, Angola</h2>
-    <p class="lede" style="margin-top:14px">Angola entra depois da Guiné-Bissau e de Cabo Verde, com a mesma estrutura já testada: começar pelas línguas e pelas culturas, nomeadas uma a uma — nunca “Angola” como um bloco só.</p>
-    <div class="region-chips" style="margin-top:28px">
-      <span>Línguas uma a uma</span><span>Culturas com nome</span><span>Com revisores locais</span>
-    </div>
-    <p class="fineprint" style="color:#e8d9c8">Em construção. Cada língua e cada cultura só entra com quem a viva, a ensine e a reveja — um país de cada vez, cultura a cultura.</p>
-  </div>
-</section>
-
-<div class="wrap view-end">
-    <a class="back-link" href="#origens">← Voltar às origens</a>
-  </div>
-
-</div>
 
 <footer class="site">
   <div class="wrap">
@@ -954,16 +916,16 @@
     origem: {
       title: "Origem — de onde eu venho, afinal?",
       text: "Um percurso guiado para quem entra sem saber nada: país, região, etnia e língua. “Sou balanta, da Guiné-Bissau” deixa de ser uma frase solta e passa a ser um caminho.",
-      items: ["Mapa vivo das origens, país a país", "Perguntas simples para quem só sabe fragmentos", "O teu ponto de partida para aprender"]
+      items: ["Mapa vivo das duas origens: Guiné-Bissau e Cabo Verde", "Perguntas simples para quem só sabe fragmentos", "O teu ponto de partida para aprender"]
     },
     aprender: {
       title: "Aprender — por etnia e cultura, uma a uma",
-      text: "Conteúdos curtos sobre quem são os balanta, os fulas, os mandingas, os cabo-verdianos de cada ilha, os ovimbundu, os kimbundu… História, costumes, trajes, música, comida, provérbios e lugares.",
+      text: "Conteúdos curtos sobre quem são os balanta, os fulas, os mandingas, os cabo-verdianos de cada ilha… História, costumes, trajes, música, comida, provérbios e lugares.",
       items: ["Cada conteúdo com país, etnia e língua nomeados", "Feitos com gente da terra e da diáspora, não com voz de robô", "Autor e revisor daquela cultura em cada conteúdo"]
     },
     lingua: {
       title: "Língua — doses pequenas, do zero",
-      text: "Palavras e frases do dia a dia em kriol, balanta, crioulo cabo-verdiano, umbundu, kimbundu… Para conseguires falar com os avós, os tios e os primos e não ficares calado na terra.",
+      text: "Palavras e frases do dia a dia em kriol, balanta e crioulo cabo-verdiano, nas variantes de cada ilha… Para conseguires falar com os avós, os tios e os primos e não ficares calado na terra.",
       items: ["Saudações, família, números e frases da vida real", "Lições curtas, pensadas para o telemóvel", "Revisão por falantes e professores da língua"]
     },
     historias: {
@@ -974,7 +936,7 @@
     comunidade: {
       title: "Comunidade — quem procura o mesmo",
       text: "Pessoas da mesma origem espalhadas por Portugal, pela Europa e pelo mundo a ligarem-se umas às outras, com mentores — e, mais tarde, viagens de regresso organizadas com quem conhece o terreno.",
-      items: ["Comunidades por país, etnia e língua", "Mentores da terra e da diáspora", "Versão simples para crianças, com histórias e jogos"]
+      items: ["Comunidades por origem, etnia e ilha", "Mentores da terra e da diáspora", "Versão simples para crianças, com histórias e jogos"]
     }
   };
   var panel = document.getElementById("pillar-panel");
@@ -997,9 +959,9 @@
 
   /* Percurso de origem */
   var steps = {
-    pais: "<strong>País.</strong> Começas pelo que sabes: “o meu pai nasceu na Guiné-Bissau”, “a minha mãe é de Angola”, “os meus avós vieram de Cabo Verde”. Mesmo que seja só isto, já é um começo.",
-    regiao: "<strong>Região.</strong> Dentro de cada país há mundos diferentes. A Djunta ajuda-te a perceber de que região vem a tua família — cidade, ilha ou tabanca.",
-    etnia: "<strong>Etnia.</strong> Balanta, fula, mandinga, ovimbundu, kimbundu… É aqui que “sou africano” se transforma em “eu venho deste povo, com esta história”.",
+    pais: "<strong>País.</strong> Começas pelo que sabes: “o meu pai nasceu na Guiné-Bissau”, “os meus avós vieram de Cabo Verde”. Mesmo que seja só isto, já é um começo.",
+    regiao: "<strong>Região.</strong> Na Guiné-Bissau e em Cabo Verde há mundos diferentes. A Djunta ajuda-te a perceber de que região ou ilha vem a tua família — cidade, ilha ou tabanca.",
+    etnia: "<strong>Etnia.</strong> Balanta, fula, mandinga… e, em Cabo Verde, a ilha de onde a família vem. É aqui que “sou africano” se transforma em “eu venho deste povo, com esta história”.",
     lingua: "<strong>Língua.</strong> A língua da tua origem, em doses pequenas, para a barreira cair: falar com a família, entender as músicas, não ficar calado na terra."
   };
   var pathPanel = document.getElementById("path-panel");
@@ -1041,7 +1003,7 @@
 
   /* Ajudar / Ensinar / Testar (apenas visual) */
   var helpMsgs = {
-    ajudar: "Obrigada. Cada partilha ajuda a Djunta a chegar a outro país, outra família, outra pessoa à procura das suas raízes.",
+    ajudar: "Obrigada. Cada partilha ajuda a Djunta a chegar a outra família, outra pessoa à procura das suas raízes.",
     ensinar: "É contigo que isto se faz: conhecimento direto, com o teu nome, a tua voz e o respeito que a tua cultura merece.",
     testar: "Então és das nossas. Quem procura as raízes é quem melhor sabe o que falta — a tua voz vai moldar a Djunta."
   };
@@ -1062,8 +1024,7 @@
   "use strict";
   var views = {
     home: document.getElementById("view-home"),
-    "cabo-verde": document.getElementById("view-cabo-verde"),
-    angola: document.getElementById("view-angola")
+    "cabo-verde": document.getElementById("view-cabo-verde")
   };
   var navs = {
     home: document.getElementById("nav-home"),
@@ -1072,8 +1033,7 @@
   var titles = {
     home: "Djunta — Junta-te às tuas raízes",
     guine: "Djunta — Guiné-Bissau",
-    "cabo-verde": "Djunta — Cabo Verde",
-    angola: "Djunta — Angola"
+    "cabo-verde": "Djunta — Cabo Verde"
   };
   var gbSubs = ["guine","kriol","lingua","etnias","cultura","historia","fundadora"];
   var homeSubs = ["inicio","pilares","origens","guine","kriol","lingua","etnias","cultura","historia","fundadora","principios","ajudar"];
@@ -1085,7 +1045,6 @@
       return {view:"home", sub:(gbSubs.indexOf(sub) >= 0 ? sub : "guine"), title:"guine"};
     }
     if (h === "#/cabo-verde") return {view:"cabo-verde", sub:""};
-    if (h === "#/angola") return {view:"angola", sub:""};
     var id = h.replace(/^#\/?/,"");
     return {view:"home", sub:(homeSubs.indexOf(id) >= 0 ? id : "")};
   }
@@ -1097,7 +1056,7 @@
     currentView = r.view;
     Object.keys(views).forEach(function(k){ views[k].hidden = (k !== r.view); });
     navs.home.hidden = (r.view !== "home");
-    navs.back.hidden = !(r.view === "cabo-verde" || r.view === "angola");
+    navs.back.hidden = (r.view !== "cabo-verde");
     document.title = titles[r.title || r.view];
     document.querySelectorAll(".country-nav a").forEach(function(a){
       if (r.view === "home" && a.getAttribute("data-sub") === r.sub) a.setAttribute("aria-current","true");
