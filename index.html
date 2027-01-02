@@ -338,6 +338,24 @@
   .country-nav a[aria-current="true"]{background:var(--green); color:var(--gold-light)}
   @media (max-width:640px){ .country-nav{margin-left:0} .country-nav a{padding:8px 9px; font-size:14px} }
   .view-end{padding:0 0 clamp(52px,9vw,80px); text-align:center}
+
+  /* Etnias aprofundadas: um artigo completo por etnia, visível ao descer */
+  .ethnic-index{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 6px;padding:0;list-style:none}
+  .ethnic-index a{display:inline-block;text-decoration:none;font-weight:700;font-size:15px;border:2px solid var(--green);color:var(--green);border-radius:999px;padding:9px 16px;min-height:44px}
+  .ethnic-index a:hover{background:var(--green);color:var(--gold-light)}
+  @media (prefers-color-scheme: dark){ .ethnic-index a{border-color:var(--gold);color:var(--gold-light)} .ethnic-index a:hover{background:var(--gold);color:#241a05} }
+  .ethnic-grid{grid-template-columns:1fr;gap:22px}
+  .ethnic{padding:clamp(24px,4vw,40px);scroll-margin-top:84px}
+  .ethnic.featured{grid-column:span 1}
+  .ethnic h3{font-size:clamp(30px,4.5vw,40px)}
+  .ethnic .intro{font-size:17.5px;max-width:760px}
+  .ethnic.featured .intro{color:var(--on-green)}
+  .ethnic .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 40px;margin-top:6px}
+  @media (max-width:820px){ .ethnic .cols{grid-template-columns:1fr} }
+  .ethnic .src{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin:20px 0 0;max-width:none}
+  .ethnic.featured .src{color:var(--on-green-muted);border-top-color:rgba(246,239,225,.25)}
+  .ethnic .src a{color:var(--terra);font-weight:600}
+  .ethnic.featured .src a{color:var(--gold-light)}
 </style>
 </head>
 <body>
@@ -671,30 +689,43 @@
   <div class="wrap">
     <p class="kicker">Guiné-Bissau · quem és</p>
     <h2 id="etnias-titulo">As etnias, uma a uma</h2>
-    <p class="lede" style="margin-top:14px">O kriol junta o país; a etnia diz de onde vens. Mais de trinta grupos vivem num país pequeno — cada um com a sua língua, a sua terra e a sua maneira de organizar a vida. O que segue vem de pesquisa com fontes nomeadas no fim desta página; o que ainda não tem revisão de uma pessoa da própria etnia fica marcado <strong>em preparação</strong>.</p>
-    <p class="fineprint">Sobre os números: as percentagens são frágeis e variam conforme a fonte e o ano. Usamos intervalos, nunca um número único como verdade. A base mais citada é a estimativa de 2008 (Minority Rights Group / CIA); estimativas posteriores chegam a valores diferentes, sobretudo para balantas e fulas.</p>
+    <p class="lede" style="margin-top:14px">O kriol junta o país; a etnia diz de onde vens. Mais de trinta grupos vivem num país pequeno — cada um com a sua língua, a sua terra e a sua maneira de organizar a vida. Cada etnia tem aqui uma descrição aprofundada, visível ao descer a página: onde vive, a língua, como trabalha, a história, a sociedade, a religião e os valores, e o presente. O que vem de pesquisa traz a fonte nomeada no fim de cada descrição; o que ainda não tem revisão de uma pessoa da própria etnia fica marcado <strong>em preparação</strong>.</p>
+    <p class="fineprint">Sobre os números: as percentagens são frágeis e variam conforme a fonte e o ano. Usamos intervalos e dizemos o ano e a fonte, nunca um número único como verdade. A base mais citada é a estimativa de 2008 (Minority Rights Group); estimativas posteriores chegam a valores diferentes, sobretudo para balantas, fulas e manjacos.</p>
+    <ul class="ethnic-index" aria-label="Índice das etnias">
+      <li><a href="#etnia-balanta">Balanta</a></li>
+      <li><a href="#etnia-fula">Fula</a></li>
+      <li><a href="#etnia-mandinga">Mandinga</a></li>
+      <li><a href="#etnia-manjaco">Manjaco</a></li>
+      <li><a href="#etnia-papel">Papel</a></li>
+      <li><a href="#etnia-bijago">Bijagó</a></li>
+      <li><a href="#etnia-felupe">Felupe</a></li>
+      <li><a href="#etnia-mancanha">Mancanha</a></li>
+      <li><a href="#etnia-beafada">Beafada</a></li>
+      <li><a href="#etnia-nalu">Nalu</a></li>
+      <li><a href="#etnias-grupos-pequenos">Grupos mais pequenos</a></li>
+    </ul>
     <div class="ethnic-grid">
-      <article class="ethnic featured">
+      <article class="ethnic featured" id="etnia-balanta">
         <p class="order">1 · Primeiro · O povo da fundadora</p>
         <h3>Balanta</h3>
-        <p class="meta">22,5% na estimativa de 2008; outras estimativas apontam para perto de 30% — um dos dois maiores povos do país · Língua: balanta-kentohe</p>
-        <p>O povo da fundadora, por isso o primeiro. Descobrir quem são os balanta é, para ela, descobrir quem é. E há muito para descobrir: um povo sem reis, arquiteto dos arrozais de mangal, que resistiu a impérios e a colonizadores — e que fez da igualdade uma maneira de viver.</p>
+        <p class="meta">Entre 22,5% (estimativa de 2008, Minority Rights Group) e cerca de 30% em estimativas posteriores — um dos dois maiores povos do país · Língua: balanta, com variedades como kentohe, nhacra, naga, patch e ganja/mané</p>
+        <p class="intro">O povo da fundadora, por isso o primeiro — e o mais aprofundado. Descobrir quem são os balanta é, para ela, descobrir quem é. E há muito para descobrir: um povo sem reis, arquiteto dos arrozais de mangal, que resistiu a impérios, à islamização forçada e a colonizadores, e que fez da igualdade uma maneira de viver. O próprio nome, segundo a literatura, vem de uma palavra mandinga para «os que resistem» — a grafia e a etimologia ficam <em>em preparação</em> até revisão balanta.</p>
         <div class="cols">
           <div>
             <h4>Onde vivem</h4>
-            <p>Na costa centro-sul: região de Oio (Mansoa, Nhacra, Bissorã), Quinara e Tombali, com presença também em Bafatá e Cacheu. Subgrupos como kentohe, nhacra, naga, patch, mansonca e balanta mané — a grafia de cada nome fica <em>em preparação</em> até revisão balanta.</p>
+            <p>Na costa centro-sul e no centro do país: região de Oio (Mansoa, Nhacra, Bissorã), Quinara e Tombali, com presença também em Bafatá e Cacheu, e comunidades no Senegal, na Gâmbia e em Cabo Verde. A tradição oral balanta aponta a terra entre os rios Mansôa e Geba, a zona de Nhacra, como terra de origem dentro do país. Os subgrupos — kentohe, nhacra, naga, patch, mansonca e balanta mané, entre outros — diferem em variedade linguística e em história de contacto com os vizinhos; a grafia de cada nome fica <em>em preparação</em> até revisão balanta.</p>
             <h4>A bolanha: engenharia do arroz</h4>
-            <p>Os balanta transformam o mangal salgado em arrozal: diques de terra de 1,5 a 2 metros travam a maré, a chuva lava o sal época após época, e o campo produz durante décadas sem fertilizante sintético. O trabalho faz-se em grupos cooperativos de ajuda recíproca. O arroz não é só comida: é cerimónia, prestígio e identidade. O gado, símbolo de riqueza, reserva-se sobretudo para os funerais, o toca-choro. Desde meados dos anos 1980, o caju expandiu-se e mudou a economia das aldeias.</p>
+            <p>Os balanta transformam o mangal salgado em arrozal: diques de terra de 1,5 a 2 metros travam a maré, comportas de madeira regulam a água e a chuva lava o sal época após época, até o campo produzir durante décadas sem fertilizante sintético. É um trabalho de anos antes da primeira colheita a sério, feito em grupos cooperativos de ajuda recíproca e por grupos de idade. O arroz não é só comida: é cerimónia, prestígio e identidade — ser balanta é, em grande parte, trabalhar a bolanha. O gado, símbolo de riqueza, reserva-se sobretudo para os funerais, o toca-choro. Desde meados dos anos 1980, o caju expandiu-se e mudou a economia das aldeias: dá dinheiro, mas pede muito menos trabalho coletivo do que o arroz — e isso mexe com a própria organização social.</p>
             <h4>Uma sociedade sem reis</h4>
-            <p>Não há reis nem chefes tradicionais: a autoridade vive nos grupos de idade e nos conselhos de anciãos, que decidem sobre terra, gado e casamentos. Os colonizadores chamaram-lhes «anarquistas» por não encontrarem um chefe a quem mandar. Hoje essa gerontocracia é contestada pelos mais novos — a igualdade balanta também se discute dentro de casa.</p>
+            <p>Não há reis nem chefes tradicionais: a autoridade vive nos grupos de idade e nos conselhos de anciãos, que decidem sobre terra, gado e casamentos. Quem nasce na mesma época cresce, trabalha e responde junto, da juventude à velhice. Os colonizadores chamaram-lhes «anarquistas» por não encontrarem um chefe a quem mandar — e chegaram a inventar chefes que a comunidade simplesmente ignorava. Hoje essa gerontocracia é contestada pelos mais novos: a igualdade balanta também se discute dentro de casa.</p>
           </div>
           <div>
             <h4>As mulheres e o poder do dia a dia</h4>
-            <p>O trabalho de campo de Marina Temudo (2013–2016) documentou um poder feminino explícito e quotidiano: são as mulheres que gerem as reservas de arroz da família — e quem guarda o arroz, guarda a casa.</p>
+            <p>O trabalho de campo de Marina Temudo (2013–2016) documentou um poder feminino explícito e quotidiano: são as mulheres que gerem as reservas de arroz da família — e quem guarda o arroz, guarda a casa. A literatura regista também uma liberdade económica e pessoal feminina maior do que a dos povos vizinhos, ligada ao trabalho do arroz. Não é um postal de igualdade perfeita: é um poder real, negociado todos os dias.</p>
             <h4>Fanado: a passagem</h4>
-            <p>O fanado é a iniciação coletiva que marca a passagem dos rapazes à vida adulta e à responsabilidade na comunidade. O seu núcleo é secreto e sagrado: aqui contamos apenas a sua função social. Os detalhes internos não se publicam — pertencem a quem os vive.</p>
+            <p>O fanado é a iniciação coletiva que marca a passagem dos rapazes à vida adulta e à responsabilidade na comunidade, com períodos de recolhimento e instrução. O seu núcleo é secreto e sagrado: aqui contamos apenas a sua função social. Os detalhes internos não se publicam — pertencem a quem os vive.</p>
             <h4>Religião e história</h4>
-            <p>A espiritualidade tradicional centra-se nos antepassados e nos espíritos locais (iran), com um ser supremo, Nhaala, descrito na literatura. Em 1984 surgiu o movimento profético Kiyang-yang, liderado pela profetisa Ntombikte. Na história do país, os balanta resistiram à islamização forçada e à colonização portuguesa, foram a espinha dorsal da luta de libertação do PAIGC — e, segundo uma tese muito citada, sentiram-se depois marginalizados no Estado independente.</p>
+            <p>A espiritualidade tradicional centra-se nos antepassados e nos espíritos dos lugares (iran), com um ser supremo, Nhaala, descrito na literatura como distante. Em 1984 surgiu o movimento profético Kiyang-yang, liderado pela profetisa Ntombikte. Há também balanta católicos e muçulmanos — estes últimos sobretudo entre os balanta mané, de que falamos mais abaixo. Na história do país, os balanta defenderam-se dos Estados mandinga e fula refugiando-se nos mangais, resistiram à colonização portuguesa e foram a espinha dorsal da luta de libertação do PAIGC — e, segundo uma tese muito citada, sentiram-se depois marginalizados no Estado independente, ao mesmo tempo que se tornaram centrais nas forças armadas. As duas coisas fazem parte da conversa balanta sobre o país.</p>
             <h4>Valores</h4>
             <ul>
               <li>Igualdade e redistribuição: ninguém acumula sozinho.</li>
@@ -705,82 +736,255 @@
           </div>
         </div>
         <p class="prep" style="margin-top:18px">Provérbios balanta: em preparação — sem coleção aberta fiável; recolhem-se com os anciãos</p>
+        <p class="src">Fontes: Marina Padrão Temudo, trabalho de campo e «From the Margins of the State to the Presidential Palace» (African Studies Review, 2009); Walter Hawthorne, <em>Planting Rice and Harvesting Slaves</em> (2003); <a href="https://minorityrights.org/country/guinea-bissau/">Minority Rights Group — Guinea-Bissau</a>.</p>
       </article>
 
-      <article class="ethnic">
+      <article class="ethnic" id="etnia-fula">
         <p class="order">2</p>
         <h3>Fula</h3>
-        <p class="meta">28,5% (2008) a cerca de 30% · Norte e nordeste: Gabú, Bafatá, Oio · Língua: pulaar</p>
-        <p>De origem pastoril, os fulas são o povo do gado: hoje há fulas nómadas, seminómadas, sedentários e urbanos — a mesma identidade em vidas muito diferentes. Maioritariamente muçulmanos sunitas.</p>
-        <p>O código de conduta <em>pulaaku</em> valoriza a modéstia, a paciência, a compaixão, a previdência e a dignidade. A forma local deste código fica <em>em preparação</em> até revisão de uma pessoa fula.</p>
+        <p class="meta">Entre 28,5% (estimativa de 2008) e cerca de 30% em estimativas posteriores · Norte e nordeste: Gabú, Bafatá e Oio · Língua: pulaar</p>
+        <p class="intro">Os fulas da Guiné-Bissau fazem parte de um dos maiores povos da África Ocidental, espalhado pelo Sahel e pela savana, do Senegal ao Chade. Aqui, são um dos dois maiores grupos do país — e o povo do gado, do islão e de um código de conduta com nome próprio. Mas «fula» não é uma vida só: há fulas nómadas, seminómadas, sedentários, agricultores, comerciantes, estudiosos e urbanos.</p>
+        <div class="cols">
+          <div>
+            <h4>Onde vivem e a língua</h4>
+            <p>Concentram-se no norte e no nordeste — Gabú, Bafatá e parte do Oio —, na faixa de savana que continua para o Senegal e para a Guiné. Falam pulaar, língua aparentada com o fulfulde falado mais a leste. Os fulas do Fuladu, a região histórica que abrange o sul do Senegal e o leste da Guiné-Bissau, têm uma identidade regional própria dentro do mundo fula.</p>
+            <h4>Como vivem: o gado no centro</h4>
+            <p>A origem é pastoril: o gado é riqueza, alimento — sobretudo o leite — e medida de prestígio; quem tem mais cabeças é considerado mais rico, e o rebanho raramente se abate para comer. Hoje, a maioria combina criação de gado, cabras e ovelhas com agricultura de cereais. A aldeia é o centro da vida social, com regras e obrigações claras de comportamento.</p>
+            <h4>História</h4>
+            <p>Os fulas migraram para sul ao longo de séculos. No século XIX, os movimentos de reforma islâmica liderados por estudiosos fulas redesenharam a região: a queda de Kaabu, em 1867, abriu caminho ao reino fula do Fuladu. Na Guiné-Bissau colonial e independente, os fulas do norte mantiveram uma forte presença comercial e religiosa, por vezes em tensão com os povos costeiros do arroz — uma tensão antiga entre o interior muçulmano e a costa, que a história do país não apaga.</p>
+          </div>
+          <div>
+            <h4>Religião</h4>
+            <p>Maioritariamente muçulmanos sunitas, com escolas corânicas nas aldeias e cidades do norte. O islão não é um acrescento: faz parte da identidade fula há séculos, ligado ao estudo e à escrita.</p>
+            <h4>Valores: o pulaaku</h4>
+            <p>O código de conduta <em>pulaaku</em> — ser fula como maneira de se comportar — valoriza a paciência, o autodomínio, a modéstia, a prudência, o respeito pelos outros, a hospitalidade, a coragem e o trabalho. É um ideal de contenção: falar pouco, aguentar muito, não envergonhar a família. A forma local deste código, tal como se vive em Gabú e Bafatá, fica <em>em preparação</em> até revisão de uma pessoa fula.</p>
+            <h4>Hoje</h4>
+            <p>Entre o pastoreio, a agricultura, o comércio e a vida urbana em Bissau, os fulas estão em todo o país — incluindo na presidência da República, nos últimos anos. A pressão sobre pastagens e água, com a seca e o crescimento da população, é um tema real do norte; os detalhes contemporâneos ficam <em>em preparação</em> com vozes fulas.</p>
+          </div>
+        </div>
+        <p class="src">Fontes: <a href="https://minorityrights.org/country/guinea-bissau/">Minority Rights Group — Guinea-Bissau</a>; literatura geral sobre os fulas e o pulaaku. Revisão por pessoa fula: em preparação.</p>
       </article>
 
-      <article class="ethnic">
+      <article class="ethnic" id="etnia-mandinga">
         <p class="order">3</p>
         <h3>Mandinga</h3>
-        <p class="meta">13% a 14,7% · Norte e nordeste: Bafatá e Gabú · Língua: mandinga</p>
-        <p>Herdeiros do império de Kaabu, que durante séculos governou grande parte do que hoje é a Guiné-Bissau. Maioritariamente muçulmanos sunitas.</p>
-        <p>A tradição oral é guardada pelos griots (jali), músicos e genealogistas, com instrumentos como a kora e o balafon — património regional mandé, ligado a Kaabu. A Carta do Manden, por vezes citada, é património dessa região mais vasta, não um documento da Guiné-Bissau.</p>
+        <p class="meta">Entre 13% e 14,7% (estimativa de 2008) · Norte e nordeste: Bafatá e Gabú · Língua: mandinga</p>
+        <p class="intro">Os mandingas são os herdeiros de Kaabu, o império que durante séculos governou grande parte do que hoje é a Guiné-Bissau. Fazem parte do grande mundo mandé da África Ocidental — o mesmo do império do Mali e da epopeia de Sundiata — e trouxeram para o interior do país a realeza, a escrita corânica e a arte dos griots.</p>
+        <div class="cols">
+          <div>
+            <h4>Onde vivem e a língua</h4>
+            <p>No norte e no nordeste, sobretudo Bafatá e Gabú, com continuidade para o Senegal, a Gâmbia e a Guiné. A língua mandinga pertence ao contínuo mandé, aparentada com o bambara e o maninka. O nome de família — o <em>jamu</em> — carrega linhagem e história: Keita, Traoré, Camara, Cissé e outros nomes contam de onde cada família vem.</p>
+            <h4>Como vivem</h4>
+            <p>Historicamente agricultores da savana: milheto, sorgo, arroz, milho e amendoim, com pequeno gado. O amendoim, imposto e expandido no tempo colonial, ligou muitas aldeias mandingas ao mercado; hoje o caju ocupa parte desse lugar. A unidade básica é a família alargada, em aldeias com chefe e conselho de anciãos.</p>
+            <h4>História: Kaabu</h4>
+            <p>A tradição atribui a fundação de Kaabu a Tiramaghan Traoré, general de Sundiata Keita, no século XIII. Kaabu começou como província ocidental do império do Mali e tornou-se uma federação independente de reinos mandingas, com capital em Kansala, aristocracia guerreira e comércio de ouro, noz-de-cola, cera e pessoas escravizadas. Caiu em 1867, cercada pelas forças fulas de Alfa Molo — segundo a tradição, o último rei mandou incendiar o paiol de pólvora de Kansala antes de se render. A islamização dos mandingas é antiga, ligada ao comércio transaariano; hoje são maioritariamente muçulmanos sunitas.</p>
+          </div>
+          <div>
+            <h4>Sociedade</h4>
+            <p>A sociedade mandinga tradicional é estratificada: famílias livres de agricultores e guerreiros; linhagens hereditárias de artesãos e especialistas — ferreiros, curtidores e griots; e descendentes de pessoas escravizadas, cuja distinção social, abolida na lei, ainda se sente em alguns lugares. Dizer isto faz parte de contar a história sem romantizar.</p>
+            <h4>A palavra guardada: os griots</h4>
+            <p>Os griots (<em>jali</em>) são músicos, genealogistas e historiadores orais: guardam as linhagens das famílias, cantam os feitos dos antepassados, medeiam conflitos e animam casamentos e batizados. Os instrumentos são a kora — cuja origem a tradição mandinga situa no próprio Kaabu — e o balafon. A Carta do Manden, por vezes citada, é património dessa região mandé mais vasta, não um documento da Guiné-Bissau.</p>
+            <h4>Hoje</h4>
+            <p>Os mandingas continuam centrais no comércio e na vida religiosa do leste do país, e a música de kora é uma das assinaturas sonoras da Guiné-Bissau. Detalhes contemporâneos e provérbios mandingas: <em>em preparação</em>, com revisão mandinga.</p>
+          </div>
+        </div>
+        <p class="src">Fontes: História Geral de África da UNESCO (vol. IV); <a href="https://minorityrights.org/country/guinea-bissau/">Minority Rights Group — Guinea-Bissau</a>. Revisão por pessoa mandinga: em preparação.</p>
       </article>
 
-      <article class="ethnic">
+      <article class="ethnic" id="etnia-manjaco">
         <p class="order">4</p>
         <h3>Manjaco</h3>
-        <p class="meta">8,3% a 14% (intervalo instável) · Costa entre os rios Cacheu e Mansoa · Língua: manjaco</p>
-        <p>Povo da costa de Bassarel e Babok-Canchungo: arroz, vinho de palma e caju. Tem uma longa história de migração — Senegal, Gâmbia, França, Portugal — e os altares dos espíritos nas aldeias mantêm quem partiu ligado à terra.</p>
-        <p class="prep">Religião maioritária: em preparação — as fontes divergem</p>
+        <p class="meta">Entre 8,3% (estimativa de 2008) e cerca de 14% em estimativas posteriores — intervalo instável · Costa norte, região de Cacheu · Língua: manjaco</p>
+        <p class="intro">Povo da costa norte, entre os rios Cacheu e Mansoa, os manjacos são mestres do arroz de mangal e protagonistas de uma das histórias de migração mais antigas do país: há um século que sair para trabalhar — e voltar, e mandar dinheiro e notícias — faz parte de ser manjaco.</p>
+        <div class="cols">
+          <div>
+            <h4>Onde vivem e a língua</h4>
+            <p>Na região de Cacheu, sobretudo nas zonas históricas de Bassarel e Babok-Canchungo, com comunidades no Senegal e na Gâmbia e uma diáspora antiga em França e Portugal. A língua manjaco pertence ao grupo bak, aparentada com o papel e o mancanha — os três povos foram descritos durante séculos, de fora, como um só, os «brames»; por dentro, são três povos distintos.</p>
+            <h4>Como vivem</h4>
+            <p>Arroz de bolanha, com diques e canais no mangal, como os balanta; óleo e vinho de palma; amendoim e, hoje, caju. A terra manjaco, rica em arrozais e palmeirais, impressionou os colonizadores — que ao mesmo tempo se queixavam de não conseguir controlar os manjacos.</p>
+            <h4>História</h4>
+            <p>Antes da colonização, havia reinos manjacos, com rei em Bassarel e chefes locais, sustentados pelo arroz e por impostos sobre os súbditos. O contacto com os portugueses é antigo, mas o domínio colonial só chegou em 1913, por conquista militar. Depois vieram impostos, trabalho forçado e recrutamento — e a resposta manjaco foi, muitas vezes, partir: nos anos 1940, cerca de um quinto dos manjacos trabalhava fora da Guiné portuguesa; nos anos 1950, cerca de um terço dos adultos. A migração esvaziou arrozais, mas também construiu casas, poços e escolas na terra de origem.</p>
+          </div>
+          <div>
+            <h4>Sociedade e antepassados</h4>
+            <p>Os altares dos espíritos e dos antepassados nas aldeias — postes de madeira esculpidos, com oferendas de água e vinho de palma — mantêm quem partiu ligado à terra: o migrante em Dakar, Lisboa ou Paris continua a dever e a pedir aos antepassados da aldeia. Homens e mulheres falam com os antepassados, com papéis diferentes.</p>
+            <h4>Religião</h4>
+            <p>As fontes recentes apontam maioria católica, com minoria muçulmana, sobre uma base tradicional de culto dos antepassados que nunca desapareceu. A repartição exata e a forma como as fés convivem em cada aldeia ficam <em>em preparação</em> até revisão manjaca — as fontes divergem.</p>
+            <h4>Hoje</h4>
+            <p>A migração continua a estruturar a vida manjaca: partir é quase uma etapa da vida, e as remessas sustentam famílias e aldeias. Ao mesmo tempo, o abandono de bolanhas por falta de braços é uma preocupação real da costa norte.</p>
+          </div>
+        </div>
+        <p class="src">Fontes: <a href="https://minorityrights.org/country/guinea-bissau/">Minority Rights Group — Guinea-Bissau</a>; literatura histórica sobre os manjacos e a migração colonial. Revisão por pessoa manjaca: em preparação.</p>
       </article>
 
-      <article class="ethnic">
+      <article class="ethnic" id="etnia-papel">
         <p class="order">5</p>
         <h3>Papel</h3>
-        <p class="meta">9,1% (2008) ou cerca de 7% — valor contestado · Ilha e península de Bissau, estuários do Geba, Biombo · Língua: papel</p>
-        <p>Donos tradicionais da terra onde hoje fica a capital: arroz de maré, comércio e canoas. O Reino de Bissau, papel, derrotou os portugueses em 1891, 1894 e 1904, e só foi absorvido em 1915. Não foram islamizados.</p>
+        <p class="meta">Entre cerca de 7% e 9,1% (estimativa de 2008) — valor contestado · Ilha e península de Bissau, estuários do Geba e Biombo · Língua: papel</p>
+        <p class="intro">Os papéis são os donos tradicionais da terra onde hoje fica a capital. Antes de Bissau ser cidade colonial, era reino papel — e um reino que derrotou os portugueses três vezes. Contar os papéis é contar a história da própria capital a partir de quem lá estava primeiro.</p>
+        <div class="cols">
+          <div>
+            <h4>Onde vivem e a língua</h4>
+            <p>À volta da cidade de Bissau, na região de Biombo e nos estuários do rio Geba, com presença também a norte do rio Mansôa. A língua papel pertence ao grupo bak, aparentada com o manjaco e o mancanha. A tradição oral conta a origem a partir de um príncipe vindo de Quinara, ao sul do Geba, que se fixou em Bissau com a irmã e as esposas — daí nasceriam os sete clãs principais papéis. É tradição oral, contada como tal.</p>
+            <h4>Como vivem</h4>
+            <p>Arroz de maré nas bolanhas dos estuários, pesca, comércio e canoas — um povo de rio e de maré, encostado à capital. Viver na terra da capital significa viver também a pressão da cidade que cresce sobre aldeias e arrozais papéis; esse presente urbano fica <em>em preparação</em> com vozes papéis.</p>
+            <h4>História: o Reino de Bissau</h4>
+            <p>O Reino de Bissau e os seus estados vassalos no Biombo mantiveram soberania durante séculos de contacto com os europeus — comércio, alianças e guerras. Nas campanhas de «pacificação», os papéis derrotaram os portugueses em 1891, 1894 e 1904. Só em 1915, com Teixeira Pinto e o chefe de guerra Abdul Injai, o reino foi absorvido pela colónia. É uma das resistências mais longas da costa.</p>
+          </div>
+          <div>
+            <h4>Sociedade</h4>
+            <p>A sucessão ao trono de Bissau era matrilinear: herdava o filho da irmã do rei, ou o parente masculino mais próximo pela linha materna — e o nome do clã vinha da mãe. Os clãs papéis continuam a organizar identidade e memória, mesmo dentro da cidade moderna.</p>
+            <h4>Religião e valores</h4>
+            <p>Os papéis não foram islamizados: mantiveram a espiritualidade tradicional dos antepassados, à qual se juntou, com o tempo, uma presença cristã significativa. A repartição atual entre fés fica <em>em preparação</em> até revisão papel. O valor que a história papel mais ensina é o da soberania defendida: um povo pequeno, encostado ao porto, que durante décadas disse não ao império.</p>
+            <h4>Hoje</h4>
+            <p>Muitos papéis vivem hoje dentro da Bissau urbana, entre a aldeia de origem e a cidade que foi construída sobre a sua terra. Como essa dupla pertença se vive — língua, clã, terra — é exatamente o tipo de história que a Djunta quer recolher com quem a vive: <em>em preparação</em>.</p>
+          </div>
+        </div>
+        <p class="src">Fontes: <a href="https://minorityrights.org/country/guinea-bissau/">Minority Rights Group — Guinea-Bissau</a>; literatura histórica sobre o Reino de Bissau e as campanhas de 1891–1915. Revisão por pessoa papel: em preparação.</p>
       </article>
 
-      <article class="ethnic">
+      <article class="ethnic" id="etnia-bijago">
         <p class="order">6</p>
         <h3>Bijagó</h3>
-        <p class="meta">Grupo pequeno — percentagem exata em preparação · Arquipélago dos Bijagós, 88 ilhas · Língua: bijagó (bidyogo)</p>
-        <p>Vivem no único arquipélago deltaico ativo da costa atlântica africana: agricultura, pesca, marisco, palmeira e, hoje, algum ecoturismo. Os clãs matrilineares e a forte autoridade das mulheres são muito estudados — mas «matriarcado provado» é exagero; a questão continua em debate. Okinka Pampa, rainha e sacerdotisa de Orango (cerca de 1910–1930), é lembrada por reformas atribuídas à sua autoridade.</p>
-        <p>A ilha sagrada de Poilão protege a tartaruga-verde. O arquipélago é Reserva da Biosfera da UNESCO desde 1996 e, em 2025, tornou-se o primeiro sítio natural do país classificado Património Mundial. Sem romantizar: as canoas de mar alto bijagós, com dezenas de remadores, destruíram uma força portuguesa em 1535 e o controlo colonial só chegou em 1936/37 — e, ao mesmo tempo, houve participação bijagó nas razias para o comércio de escravos.</p>
-        <p class="prep">Provérbios bijagós: em preparação — recolhem-se com os anciãos</p>
+        <p class="meta">Grupo pequeno, na ordem dos 2% a 3% conforme a fonte (estimativa de 2008, Minority Rights Group) — percentagem exata em preparação · Arquipélago dos Bijagós, 88 ilhas e ilhéus, cerca de 20 habitados · Língua: bijagó (bidyogo)</p>
+        <p class="intro">Os bijagós vivem no único arquipélago deltaico ativo da costa atlântica africana — 88 ilhas formadas pelos antigos deltas dos rios Geba e Grande de Buba, das quais só cerca de vinte são habitadas de forma permanente. As outras são sagradas, de cerimónia ou simplesmente deixadas em paz. Essa maneira de habitar — e de não habitar — protegeu um dos ecossistemas mais ricos da África Ocidental.</p>
+        <div class="cols">
+          <div>
+            <h4>Como vivem</h4>
+            <p>Agricultura, pesca, marisco, palmeira e, hoje, algum ecoturismo. Historicamente, foram navegadores temidos: canoas de mar alto com dezenas de remadores, capazes de enfrentar navios. Bubaque é o centro urbano do arquipélago; as outras ilhas vivem em aldeias ligadas por barco e maré.</p>
+            <h4>Sociedade: as mulheres no centro</h4>
+            <p>Os clãs são matrilineares: a descendência e o clã passam pela mãe, e as mulheres têm autoridade forte na família, na terra e na religião — chefes de casa, sacerdotisas nos altares, gestoras de recursos. Na ordem antiga, escolhiam o marido e podiam iniciar o divórcio. Chamar a isto «matriarcado provado» é exagero: os investigadores debatem o termo, e os detalhes variam de ilha para ilha. Okinka Pampa, rainha e sacerdotisa de Orango (cerca de 1910–1930), é lembrada por reformas atribuídas à sua autoridade, incluindo o alargamento dos direitos das mulheres e o fim da escravatura na ilha.</p>
+            <h4>Religião</h4>
+            <p>Espiritualidade tradicional dos antepassados e dos espíritos dos lugares, com ilhas e bosques sagrados de entrada restrita e iniciações por grupos de idade. Os detalhes internos das iniciações não se publicam aqui.</p>
+          </div>
+          <div>
+            <h4>História, sem romantizar</h4>
+            <p>As canoas bijagós destruíram uma força portuguesa enviada para tomar as ilhas em 1535, e o controlo colonial só chegou em 1936/37 — quatro séculos de independência. Ao mesmo tempo, houve participação bijagó nas razias para o comércio de escravos. As duas verdades ficam: resistência e cumplicidade, como em quase toda a costa.</p>
+            <h4>As ilhas que protegem o mundo</h4>
+            <p>A ilha sagrada de Poilão é um dos maiores locais de nidificação da tartaruga-verde no mundo — protegido durante séculos precisamente por ser sagrado e de acesso restrito. O arquipélago é Reserva da Biosfera da UNESCO desde 1996, com parques nacionais em Orango e em João Vieira-Poilão desde 2000; em 2025, os seus ecossistemas costeiros e marinhos tornaram-se o primeiro sítio natural da Guiné-Bissau classificado Património Mundial. A conservação aqui não chegou de fora: assentou no sistema bijagó de lugares sagrados.</p>
+            <h4>Hoje</h4>
+            <p>Entre a pesca, o ecoturismo e a pressão de fora sobre recursos do mar, os bijagós negociam como manter a sua maneira de governar as ilhas. Provérbios bijagós: <em>em preparação</em> — recolhem-se com os anciãos.</p>
+          </div>
+        </div>
+        <p class="src">Fontes: UNESCO — Reserva da Biosfera Bolama-Bijagós (1996) e Património Mundial (2025); <a href="https://minorityrights.org/country/guinea-bissau/">Minority Rights Group — Guinea-Bissau</a>. Revisão por pessoa bijagó: em preparação.</p>
       </article>
 
-      <article class="ethnic">
+      <article class="ethnic" id="etnia-felupe">
         <p class="order">7</p>
         <h3>Felupe</h3>
-        <p class="meta">Grupo pequeno — percentagem exata em preparação · Noroeste, São Domingos, junto à Casamansa · Língua: ejamat</p>
-        <p>Mestres do arroz de mangal, como os balanta. Na cultura felupe, o arroz sagrado não se vende: guarda-se para as cerimónias. A ética do trabalho e o arroz como centro da vida foram documentados por Joanna Davidson em <em>Sacred Rice</em> (2015).</p>
+        <p class="meta">Grupo pequeno, na ordem de 1% a 2% conforme a fonte (estimativa de 2008) — percentagem exata em preparação · Noroeste, São Domingos, junto à Casamansa · Língua: ejamat</p>
+        <p class="intro">Os felupes são a parte guineense do grande povo jola/diola, que continua para a Casamansa, no Senegal, e para a Gâmbia. Na Guiné-Bissau são poucos — cerca de vinte mil pessoas segundo a literatura — mas guardam uma das relações mais profundas do país com o arroz: aqui, o arroz africano é sagrado e não se vende.</p>
+        <div class="cols">
+          <div>
+            <h4>Onde vivem e a língua</h4>
+            <p>No noroeste do país, na zona de São Domingos, encostados à fronteira com a Casamansa. Falam ejamat, uma das línguas jola. A fronteira colonial cortou o povo jola em três países; as famílias, as cerimónias e os arrozais continuam a atravessá-la.</p>
+            <h4>O arroz sagrado</h4>
+            <p>Mestres do arroz de mangal, como os balanta, os felupes cultivam variedades africanas de arroz que consideram dádiva de Emitai, o deus supremo, num pacto antigo: chuva em troca de trabalho duro. Esse arroz guarda-se para as cerimónias e para comer — não se vende. Joanna Davidson, em <em>Sacred Rice</em> (2015), mostrou como o arroz organiza tudo: família, género, ritual, moral. A ética do trabalho e a recusa do roubo fazem parte da identidade felupe, reconhecida até pelos vizinhos: em Bissau, os jola são procurados para trabalhos de confiança precisamente por essa reputação.</p>
+          </div>
+          <div>
+            <h4>Sociedade</h4>
+            <p>Como os balanta, os jola são um povo largamente sem reis: aldeias, conselhos, grupos de idade e sacerdotes dos altares dos espíritos organizam a vida. A autoridade é ritual e moral, não de comando.</p>
+            <h4>Religião e valores</h4>
+            <p>Espiritualidade tradicional centrada em Emitai e nos altares dos espíritos, com o arroz como substância sagrada — dado aos bebés desde o nascimento, segundo Davidson, como parte de se tornar pessoa. Há também felupes cristãos e muçulmanos; a repartição atual fica <em>em preparação</em>.</p>
+            <h4>Hoje: a chuva que falta</h4>
+            <p>Davidson registou um dado duro: desde 1945, a chuva anual caiu para cerca de metade, os rendimentos do arroz desceram e muitas famílias enfrentam escassez. O caju aparece como alternativa, mas com relutância — trocar o arroz sagrado por uma cultura de venda é trocar uma maneira de ser pessoa. A migração dos jovens mexe também com a identificação com o trabalho do arroz.</p>
+          </div>
+        </div>
+        <p class="src">Fontes: Joanna Davidson, <em>Sacred Rice</em> (Oxford University Press, 2015); <a href="https://minorityrights.org/country/guinea-bissau/">Minority Rights Group — Guinea-Bissau</a>. Revisão por pessoa felupe: em preparação.</p>
       </article>
 
-      <article class="ethnic">
+      <article class="ethnic" id="etnia-mancanha">
         <p class="order">8</p>
         <h3>Mancanha</h3>
-        <p class="meta">Grupo pequeno — percentagem exata em preparação · Bula e Có, região de Cacheu · Língua: mancanha, aparentada com manjaco e papel</p>
-        <p>Povo do caju, organizado em hierarquia sob o chefe de Bula. Maioritariamente católicos, mantendo práticas tradicionais, e com a educação muito valorizada.</p>
+        <p class="meta">Grupo pequeno, na ordem dos 3% conforme a fonte (estimativa de 2008) — percentagem exata em preparação · Bula e Có, região de Cacheu, com comunidades no Senegal e na Gâmbia · Língua: mancanha, aparentada com manjaco e papel</p>
+        <p class="intro">Os mancanhas chamam-se a si próprios, na maioria, <em>bahula</em> — o povo de Hula, hoje Bula, a sua vila principal. São um povo de agricultores da costa norte que atravessou fronteiras: da Guiné-Bissau para a Casamansa e a Gâmbia, levando a língua e a aldeia consigo.</p>
+        <div class="cols">
+          <div>
+            <h4>Onde vivem e a língua</h4>
+            <p>O coração é Bula e Có, na região de Cacheu. Ao longo do tempo, migraram para norte: primeiro para a zona de Ziguinchor, na Casamansa, depois ao longo do rio Casamansa e até à Gâmbia, com comunidades hoje também nas cidades. A língua mancanha pertence ao grupo bak, aparentada com o manjaco e o papel; no Senegal tem estatuto de língua nacional e ortografia própria recente. Quem vive em cada país escolariza-se numa língua diferente — português, francês ou inglês — sem deixar de ser mancanha.</p>
+            <h4>Como vivem</h4>
+            <p>Agricultores: arroz, milheto, milho e amendoim, com pesca e pequeno comércio. Nas últimas décadas, o caju tornou-se central na economia das aldeias, como em quase todo o país. A vida é largamente rural, organizada em famílias alargadas.</p>
+          </div>
+          <div>
+            <h4>Sociedade</h4>
+            <p>Tradicionalmente hierárquica: cada aldeia tem o seu chefe, sob a autoridade do chefe — ou rei — de Bula; o chefe de Có ocupa o segundo lugar e, segundo a literatura, já se separou e foi reintegrado no passado. É uma organização bem diferente da dos vizinhos balanta e felupe, sem reis.</p>
+            <h4>Religião e valores</h4>
+            <p>Os mancanhas foram um dos grupos que mais responderam às missões católicas no início do século XX: hoje, a maioria diz-se católica, mantendo práticas e referências tradicionais. A educação é muito valorizada — no Senegal, muitos mancanhas têm escolaridade elevada, segundo a literatura linguística.</p>
+            <h4>Hoje</h4>
+            <p>Entre três países e três línguas de escola, os mancanhas mantêm a língua própria como centro da identidade. Detalhes contemporâneos e provérbios: <em>em preparação</em>, com revisão mancanha.</p>
+          </div>
+        </div>
+        <p class="src">Fontes: T. J. D. Gaved, <em>A Grammar of Mankanya</em> (2020), introdução sociolinguística; <a href="https://minorityrights.org/country/guinea-bissau/">Minority Rights Group — Guinea-Bissau</a>. Revisão por pessoa mancanha: em preparação.</p>
       </article>
 
-      <article class="ethnic">
+      <article class="ethnic" id="etnia-beafada">
         <p class="order">9</p>
         <h3>Beafada</h3>
-        <p class="meta">Grupo pequeno — percentagem exata em preparação · Língua: beafada (biafada)</p>
-        <p>Um dos povos antigos da costa. Para além do essencial, preferimos não publicar o que ainda não confirmámos com quem é beafada.</p>
-        <p class="prep">Em preparação — contado e revisto por pessoa beafada</p>
+        <p class="meta">Grupo pequeno, na ordem dos 3% a 4% conforme a fonte (estimativa de 2008) — percentagem exata em preparação · Quinara e Tombali, em volta do Rio Grande de Buba · Língua: beafada (biafada)</p>
+        <p class="intro">Os beafadas são um dos povos mais antigos registados na costa: aparecem nas descrições portuguesas desde o início do século XVI como um reino importante que controlava o Rio Grande e o seu comércio. Hoje são um povo pequeno do sul — e a distância entre o reino de então e as aldeias de hoje é, ela própria, uma história que merece ser contada com cuidado.</p>
+        <div class="cols">
+          <div>
+            <h4>Onde vivem e a língua</h4>
+            <p>Principalmente em Quinara e Tombali, em volta de Buba e Fulacunda e do Rio Grande de Buba, com um grupo pequeno na margem norte do Geba. A literatura divide-os em quatro grupos, com variedades próprias da língua beafada — os nomes e grafias dessas variedades ficam <em>em preparação</em> até revisão beafada. São por vezes agrupados com os povos tenda.</p>
+            <h4>História: três reinos</h4>
+            <p>Estiveram organizados em três reinos — Biguba, Guinala e Bissege — em volta do Rio Grande de Buba. Biguba e Guinala eram portos importantes, com comunidades de lançados, os comerciantes afro-europeus da costa, e os reinos beafadas eram vassalos do <em>mansa</em> mandinga de Kaabu. Da tradição oral papel sabe-se ainda que o fundador do Reino de Bissau teria vindo de Quinara (Guinala): os beafadas estão, assim, na origem contada da própria capital.</p>
+          </div>
+          <div>
+            <h4>O aperto dos séculos</h4>
+            <p>A partir do século XVIII, a expansão mandinga e depois os Estados fulas do Futa Djalon pressionaram os beafadas, o comércio português deslocou-se para outros rios e o reino desfez-se. Seguiu-se uma islamização progressiva. No período colonial, a região foi administrada como periferia do arroz e, depois, do caju.</p>
+            <h4>Como vivem hoje</h4>
+            <p>Aldeias de agricultores do sul: arroz e caju como base, chefes de aldeia e anciãos de linhagem como autoridade tradicional. A língua beafada é considerada vulnerável, pressionada pelo kriol e pelas línguas vizinhas.</p>
+            <h4>O que falta saber</h4>
+            <p>Para além do essencial documentado, preferimos não publicar o que ainda não confirmámos com quem é beafada: religião atual em detalhe, valores, provérbios e a vida contemporânea das aldeias ficam <em>em preparação</em> — contados e revistos por pessoa beafada.</p>
+          </div>
+        </div>
+        <p class="src">Fontes: literatura histórica sobre os reinos beafadas e Kaabu; <a href="https://minorityrights.org/country/guinea-bissau/">Minority Rights Group — Guinea-Bissau</a>. Revisão por pessoa beafada: em preparação.</p>
       </article>
 
-      <article class="ethnic">
+      <article class="ethnic" id="etnia-nalu">
         <p class="order">10</p>
         <h3>Nalu</h3>
-        <p class="meta">Grupo pequeno — percentagem exata em preparação · Costa sul, Tombali e Cacine · Língua: nalu</p>
-        <p>Especialistas da pesca em Kassumba, também do caju, com cooperação antiga com os povos vizinhos. A conversão recente ao islão convive com uma cosmologia própria, sincrética.</p>
+        <p class="meta">Grupo muito pequeno, abaixo de 1% na estimativa de 2008 — percentagem exata em preparação · Costa sul, Tombali e estuário do Cacine, continuando para a Guiné · Língua: nalu, em risco</p>
+        <p class="intro">Os nalus são um povo pequeno da costa sul, dos estuários do Cacine e do Compone, dividido pela fronteira com a Guiné. Pequenos em número, grandes em conhecimento do mar e dos mangais — e donos de uma das máscaras mais impressionantes da costa, a banda.</p>
+        <div class="cols">
+          <div>
+            <h4>Onde vivem e a língua</h4>
+            <p>Em Tombali, em volta do estuário do Cacine, e do outro lado da fronteira, na costa guineense. A tradição e a literatura situam a chegada dos antepassados à zona atual por volta dos séculos XIV–XV. A língua nalu está em risco: os mais novos falam cada vez mais sosso — a língua franca daquela costa — e kriol, e as estimativas de falantes variam muito, entre alguns milhares e cerca de vinte e cinco mil. Não é língua nacional em nenhum dos dois países, não entra na escola nem nos média: a sua sobrevivência depende das aldeias.</p>
+            <h4>Como vivem</h4>
+            <p>Pesca e arroz de mangal, em terra inundada metade do ano, onde na época das chuvas a canoa é o transporte. Em Kassumba, aldeia estudada pela antropologia, os nalus — primeiros habitantes — especializaram-se historicamente na pesca, e os balanta que chegaram depois, no arroz de mangal; os dois povos partilham terra, comida, escola e conhecimento ecológico há cerca de um século. Hoje o caju também aqui domina a economia monetária.</p>
+          </div>
+          <div>
+            <h4>Religião e a máscara banda</h4>
+            <p>A conversão ao islão, em grande parte a partir dos anos 1950, convive com uma cosmologia própria: um deus supremo, espíritos dos lugares e altares sagrados a que até os vizinhos balanta recorrem, por exemplo para pedir sucesso numa pescaria. A máscara banda — criatura compósita com mandíbulas de crocodilo, cornos de antílope, corpo de serpente e cauda de camaleão, com até dois metros, carregada na horizontal sobre a cabeça do dançador — aparece em iniciações, colheitas e funerais. O direito de a esculpir e carregar guarda-se dentro das linhagens; os detalhes internos da iniciação não se publicam aqui.</p>
+            <h4>Hoje</h4>
+            <p>Entre a língua que recua, o caju que avança e o mar que sustenta, os nalus negociam a continuidade de uma identidade pequena e antiga. Valores, provérbios e detalhes contemporâneos: <em>em preparação</em>, com revisão nalu.</p>
+          </div>
+        </div>
+        <p class="src">Fontes: Brandon D. Lundy, estudo de Kassumba (Ethnopolitics, 2012); Frank Seidel, documentação da língua nalu (2010); <a href="https://minorityrights.org/country/guinea-bissau/">Minority Rights Group — Guinea-Bissau</a>. Revisão por pessoa nalu: em preparação.</p>
       </article>
 
-      <article class="ethnic">
-        <p class="order">11 · Grupos mais pequenos</p>
-        <h3>Mansoanca, saracule, sosso, landuma, balanta mané</h3>
-        <p>Cada um merece página própria e honesta, mesmo que pequena — nunca escondidos num «outros» genérico. À medida que houver quem conte e reveja, cada nome ganha o seu lugar aqui.</p>
-        <p class="prep">Em preparação — um a um, com pessoas de cada grupo</p>
+      <article class="ethnic" id="etnias-grupos-pequenos">
+        <p class="order">11 · Grupos mais pequenos, um a um</p>
+        <h3>Mansoanca, balanta mané, saracule e sosso</h3>
+        <p class="meta">Grupos pequenos, cada um entre menos de 1% e cerca de 1% a 2% conforme a fonte (estimativa de 2008, Minority Rights Group) — percentagens exatas em preparação · E outros grupos ainda mais pequenos, como landuma, baiote, cassanga e cobiana</p>
+        <p class="intro">Cada grupo merece descrição própria e honesta, mesmo que pequena — nunca escondidos num «outros» genérico. O que se sabe de fonte aberta sobre cada um está aqui; o resto fica marcado <em>em preparação</em> até haver quem conte e reveja por dentro.</p>
+        <div class="cols">
+          <div>
+            <h4>Mansoanca</h4>
+            <p>Povo do centro do país, em volta do rio Mansôa, de onde o nome vem, com comunidades também na Gâmbia. A língua, chamada sua pelos linguistas e mansoanca pelos vizinhos, é uma língua divergente dentro da família níger-congo, com variedades próprias e cerca de vinte mil falantes segundo estimativas recentes; é considerada em risco e não é ensinada na escola. Vivem em aldeias de famílias alargadas, de agricultura. A literatura publicada sobre os mansoancas é escassa comparada com a dos grupos maiores — religião, história e valores em detalhe ficam <em>em preparação</em>, com revisão mansoanca.</p>
+            <h4>Balanta mané</h4>
+            <p>Subgrupo balanta da zona de Cacheu que, durante o tempo do império de Kaabu, se misturou com os mandingas e se converteu ao islão — ao contrário da maioria balanta. Falam uma variedade própria do balanta. A sua existência mostra que «balanta» nunca foi um bloco fechado: a história de contacto com os vizinhos fez balantas diferentes. Aldeias como Ingoré, Barro e Bijene são apontadas na literatura como pontos de origem; grafias e detalhes ficam <em>em preparação</em> até revisão balanta mané.</p>
+          </div>
+          <div>
+            <h4>Saracule</h4>
+            <p>Os saracules são os soninkés: povo mandé de comerciantes e agricultores cuja história recua ao império do Gana (Wagadu), entre os séculos VIII e XIII, e às rotas transaarianas do ouro e do sal. Com a dispersão desse império, comunidades soninkés espalharam-se pelo Mali, Senegal, Mauritânia, Gâmbia e também Guiné-Bissau, onde são uma comunidade pequena, maioritariamente muçulmana, ligada historicamente ao comércio. Como vivem hoje as comunidades saracules dentro da Guiné-Bissau, em detalhe: <em>em preparação</em>, com revisão saracule.</p>
+            <h4>Sosso</h4>
+            <p>Os sossos são o povo costeiro que continua para a Guiné, onde a sua língua é língua franca de toda a costa sul — inclusive para os nalus vizinhos. Na Guiné-Bissau vivem no extremo sul costeiro e têm um papel importante no comércio, segundo o Minority Rights Group. Maioritariamente muçulmanos, com práticas tradicionais que convivem com o islão. A descrição aprofundada das comunidades sossos na Guiné-Bissau fica <em>em preparação</em>, com revisão sosso.</p>
+            <h4>E os outros nomes</h4>
+            <p>Landuma, baiote, cassanga, cobiana, banhum e outros grupos ainda mais pequenos fazem parte do mosaico — a literatura conta perto de trinta grupos no país. Cada nome ganha aqui o seu lugar à medida que houver quem conte e reveja: <em>em preparação</em>, um a um.</p>
+          </div>
+        </div>
+        <p class="src">Fontes: <a href="https://minorityrights.org/country/guinea-bissau/">Minority Rights Group — Guinea-Bissau</a> (estimativas de 2008 e lista de línguas); literatura linguística sobre a língua sua/mansoanca. Revisão por pessoas de cada grupo: em preparação.</p>
       </article>
     </div>
     <p class="fineprint">Regra da casa: percentagens únicas, religião atual de cada grupo, detalhes de iniciações, grafias e quaisquer palavras nas línguas próprias ficam <strong>em preparação</strong> até uma pessoa dessa etnia rever. Nomear com cuidado já é respeitar.</p>
@@ -904,6 +1108,7 @@
       <li>Balanta: literatura antropológica citada no texto (Marina Temudo, trabalho de campo 2013–2016) e <a href="https://pt.wikipedia.org/wiki/Balantas">Balantas — Wikipédia em português</a>.</li>
       <li>Provérbios: recolha de Hildo Honório do Couto, 217 provérbios crioulo-guineenses, tradução portuguesa publicada — <a href="https://blogueforanadaevaotres.blogspot.com/2023/03/guine-6174-p24140-blogues-da-nossa.html">arquivo da recolha</a>.</li>
       <li>Felupe: Joanna Davidson, <em>Sacred Rice</em> (2015). Bijagós: UNESCO, Reserva da Biosfera (1996) e Património Mundial natural (2025).</li>
+      <li>Etnias, uma a uma: cada descrição traz as suas fontes no fim — entre elas Marina Temudo e Walter Hawthorne (balanta), a História Geral de África da UNESCO (Kaabu e mandingas), T. J. D. Gaved, <em>A Grammar of Mankanya</em> (2020), Brandon D. Lundy sobre Kassumba (2012) e Frank Seidel sobre a língua nalu (2010).</li>
       <li>Regra editorial: fontes e datas à vista; o que não tem revisão de uma pessoa da própria etnia fica marcado «em preparação». Se errarmos, corrigimos publicamente.</li>
     </ul>
   </div>
@@ -1140,7 +1345,9 @@
     }
     if (h === "#/cabo-verde") return {view:"cabo-verde", sub:""};
     var id = h.replace(/^#\/?/,"");
-    return {view:"home", sub:(homeSubs.indexOf(id) >= 0 ? id : "")};
+    if (homeSubs.indexOf(id) >= 0) return {view:"home", sub:id};
+    if (id.indexOf("etnia-") === 0 || id === "etnias-grupos-pequenos") return {view:"home", sub:id};
+    return {view:"home", sub:""};
   }
 
   var currentView = null;
