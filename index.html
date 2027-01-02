@@ -294,6 +294,33 @@
   footer.site p{color:var(--muted); margin:8px auto 0; max-width:520px; font-size:15px}
   footer.site .en{font-family:"Newsreader",serif; font-style:italic; font-size:18px; color:var(--terra); margin-top:18px}
 
+
+  /* Conteúdo pesquisado: etnias, feriados, valores */
+  .ethnic .meta{font-size:14px;font-weight:700;color:var(--terra);margin:0 0 10px}
+  .ethnic.featured .meta{color:var(--gold-light)}
+  .ethnic h4{font-family:"Newsreader",serif;font-size:20px;margin:18px 0 6px}
+  .ethnic ul{margin:0;padding-left:20px;color:var(--muted);font-size:15.5px;display:grid;gap:6px}
+  .ethnic.featured ul{color:var(--on-green-muted)}
+  .ethnic.featured .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 36px}
+  @media (max-width:820px){ .ethnic.featured .cols{grid-template-columns:1fr} }
+  .holidays{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+  .holiday{border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;background:var(--surface)}
+  .holiday .date{font-family:"Newsreader",serif;font-size:24px;font-weight:600;color:var(--terra);margin:0}
+  .holiday h3{font-size:21px;margin:4px 0 8px}
+  .holiday p{margin:0;color:var(--muted);font-size:15px}
+  .holiday.main{background:var(--green);color:var(--on-green);border-color:var(--green)}
+  .holiday.main .date{color:var(--gold-light)} .holiday.main p{color:var(--on-green-muted)}
+  @media (max-width:820px){ .holidays{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){ .holidays{grid-template-columns:1fr} }
+  .proverbs{margin:36px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .proverbs li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;font-family:"Newsreader",serif;font-size:clamp(19px,2.6vw,23px);line-height:1.35}
+  @media (max-width:700px){ .proverbs{grid-template-columns:1fr} }
+  .cabral{margin-top:36px;background:var(--green);color:var(--on-green);border-radius:var(--radius);padding:clamp(26px,4vw,42px)}
+  .cabral blockquote{margin:0;font-family:"Newsreader",serif;font-style:italic;font-size:clamp(24px,4vw,36px);line-height:1.3}
+  .cabral p{color:var(--on-green-muted);max-width:680px}
+  .sources{margin-top:28px;padding:0;list-style:none;display:grid;gap:8px;color:var(--muted);font-size:15px}
+  .sources a{color:var(--terra);font-weight:600}
+
   /* Vistas separadas por país (hash routing) */
   .view[hidden]{display:none!important}
   .navlinks[hidden]{display:none!important}
@@ -320,9 +347,9 @@
     <a class="wordmark" href="#inicio">Djunta <small>juntar em kriol</small></a>
     <nav class="navlinks" id="nav-home" aria-label="Secções">
       <a href="#origens">Origens</a>
-      <a href="#kriol">Kriol</a>
       <a href="#etnias">Etnias</a>
-      <a href="#ajudar">Ajudar</a>
+      <a href="#historia">História</a>
+      <a href="#feriados">Feriados</a>
     </nav>
     <nav class="navlinks" id="nav-back" aria-label="Voltar" hidden>
       <a href="#origens">← Voltar às origens</a>
@@ -344,7 +371,7 @@
       <p class="lead">A Djunta nasce para jovens e adultos negros nascidos em Portugal, na Europa e pelo mundo — filhos de pais nascidos em África que, por situações da vida, não conseguiram ensinar-lhes a língua e a cultura. E para quem queira conhecer África a sério, através das pessoas que lá vivem.</p>
       <div class="hero-ctas">
         <a class="btn btn-gold" href="#origens">Descobre a tua origem</a>
-        <a class="btn btn-ghost" href="#lingua">Ver uma lição de língua</a>
+        <a class="btn btn-ghost" href="#etnias">Conhecer as etnias</a>
       </div>
       <p class="hero-note"><span class="dot"></span> Gratuito para quem aprende. Sem preço, sem barreiras.</p>
     </div>
@@ -478,7 +505,7 @@
 <div class="country-bar">
     <div class="wrap">
       <a class="back-link" href="#origens">← Voltar às origens</a>
-      <nav class="country-nav" aria-label="Dentro desta origem"><a href="#guine" data-sub="guine">Guiné-Bissau</a><a href="#kriol" data-sub="kriol">Kriol</a><a href="#etnias" data-sub="etnias">Etnias</a><a href="#cultura" data-sub="cultura">Cultura</a><a href="#historia" data-sub="historia">História</a></nav>
+      <nav class="country-nav" aria-label="Dentro desta origem"><a href="#guine" data-sub="guine">Guiné-Bissau</a><a href="#kriol" data-sub="kriol">Kriol</a><a href="#etnias" data-sub="etnias">Etnias</a><a href="#cultura" data-sub="cultura">Cultura</a><a href="#historia" data-sub="historia">História</a><a href="#feriados" data-sub="feriados">Feriados</a><a href="#valores" data-sub="valores">Valores</a></nav>
     </div>
   </div>
 
@@ -525,7 +552,7 @@
       </a>
       <a class="path-card alt" href="#etnias">
         <h3>Conhecer as etnias</h3>
-        <p>Balanta, fula, manjaco, mandinga, papel, bijagó e as outras — cada uma com a sua língua, a sua história e quem a conte.</p>
+        <p>Balanta em profundidade, fula, mandinga, manjaco, papel, bijagó e as outras — cada uma com a sua terra, a sua língua e a sua história, com fontes.</p>
         <span class="go">Ver as etnias →</span>
       </a>
     </div>
@@ -632,29 +659,10 @@
 <!-- LÍNGUA -->
 <section class="language" id="lingua" aria-labelledby="lingua-titulo">
   <div class="wrap">
-    <span class="example-flag">Exemplo de lição · protótipo</span>
+    <span class="example-flag">Em preparação</span>
     <h2 id="lingua-titulo">Língua em doses pequenas</h2>
-    <p class="lede" style="margin-top:14px">Para quem parte do zero absoluto: saudações, família, números e as frases para falar com avós, tios e primos. Toca num cartão para veres o significado.</p>
-
-    <div class="cards">
-      <button class="flash" aria-pressed="false"><span class="word">Bon dia</span><span class="hint">Toca para ver</span><span class="meaning">Bom dia</span></button>
-      <button class="flash" aria-pressed="false"><span class="word">Kuma ku bu sta?</span><span class="hint">Toca para ver</span><span class="meaning">Como estás?</span></button>
-      <button class="flash" aria-pressed="false"><span class="word">N sta bon</span><span class="hint">Toca para ver</span><span class="meaning">Estou bem</span></button>
-      <button class="flash" aria-pressed="false"><span class="word">Obrigadu</span><span class="hint">Toca para ver</span><span class="meaning">Obrigado / obrigada</span></button>
-    </div>
-
-    <div class="quiz">
-      <h3>E agora tu: o que significa “Kuma ku bu sta?”</h3>
-      <p>Escolhe a resposta certa.</p>
-      <div class="quiz-opts">
-        <button class="quiz-opt" data-correct="false">Como te chamas?</button>
-        <button class="quiz-opt" data-correct="true">Como estás?</button>
-        <button class="quiz-opt" data-correct="false">De onde vens?</button>
-      </div>
-      <p class="quiz-feedback" aria-live="polite"></p>
-    </div>
-
-    <p class="fineprint">Exemplo em kriol da Guiné-Bissau, só para teres a noção do formato. A grafia pode variar e cada lição real será revista por falantes e professores da língua antes de ser publicada.</p>
+    <p class="lede" style="margin-top:14px">Para quem parte do zero absoluto: saudações, família, números e as frases para falar com avós, tios e primos. O desenho das aulas está feito, nos oito módulos acima.</p>
+    <p class="fineprint">As frases na língua original ainda não entram aqui: a tradução faz-se depois, com falantes e revisores nomeados, para não ensinar errado a quem confia. Até lá, esta parte fica <strong>em preparação</strong> — e a página enche-se primeiro de história, etnias, valores e dias festivos.</p>
   </div>
 </section>
 
@@ -663,71 +671,119 @@
   <div class="wrap">
     <p class="kicker">Guiné-Bissau · quem és</p>
     <h2 id="etnias-titulo">As etnias, uma a uma</h2>
-    <p class="lede" style="margin-top:14px">O kriol junta o país; a etnia diz de onde vens. Cada etnia tem página própria e sempre a mesma estrutura — quem são, onde vivem, a língua própria, costumes, trajes, música, comida e provérbios. Nenhuma entra sem pessoa dessa etnia a contar e a rever. Se ainda não há quem conte, fica nomeada e em preparação: nomear já é respeitar.</p>
+    <p class="lede" style="margin-top:14px">O kriol junta o país; a etnia diz de onde vens. Mais de trinta grupos vivem num país pequeno — cada um com a sua língua, a sua terra e a sua maneira de organizar a vida. O que segue vem de pesquisa com fontes nomeadas no fim desta página; o que ainda não tem revisão de uma pessoa da própria etnia fica marcado <strong>em preparação</strong>.</p>
+    <p class="fineprint">Sobre os números: as percentagens são frágeis e variam conforme a fonte e o ano. Usamos intervalos, nunca um número único como verdade. A base mais citada é a estimativa de 2008 (Minority Rights Group / CIA); estimativas posteriores chegam a valores diferentes, sobretudo para balantas e fulas.</p>
     <div class="ethnic-grid">
       <article class="ethnic featured">
-        <p class="order">1 · Primeiro · Em preparação</p>
+        <p class="order">1 · Primeiro · O povo da fundadora</p>
         <h3>Balanta</h3>
-        <p>O povo da fundadora, por isso o primeiro. É aqui que a história dela se cruza com a da Djunta: descobrir quem são os balanta é, para ela, descobrir quem é.</p>
-        <div class="tags"><span class="tag">Quem são</span><span class="tag">Onde vivem</span><span class="tag">Língua própria</span><span class="tag">Costumes</span><span class="tag">Trajes</span><span class="tag">Música</span><span class="tag">Comida</span><span class="tag">Provérbios</span></div>
-        <p class="prep">Em preparação — contado e revisto por pessoa dessa etnia</p>
+        <p class="meta">22,5% na estimativa de 2008; outras estimativas apontam para perto de 30% — um dos dois maiores povos do país · Língua: balanta-kentohe</p>
+        <p>O povo da fundadora, por isso o primeiro. Descobrir quem são os balanta é, para ela, descobrir quem é. E há muito para descobrir: um povo sem reis, arquiteto dos arrozais de mangal, que resistiu a impérios e a colonizadores — e que fez da igualdade uma maneira de viver.</p>
+        <div class="cols">
+          <div>
+            <h4>Onde vivem</h4>
+            <p>Na costa centro-sul: região de Oio (Mansoa, Nhacra, Bissorã), Quinara e Tombali, com presença também em Bafatá e Cacheu. Subgrupos como kentohe, nhacra, naga, patch, mansonca e balanta mané — a grafia de cada nome fica <em>em preparação</em> até revisão balanta.</p>
+            <h4>A bolanha: engenharia do arroz</h4>
+            <p>Os balanta transformam o mangal salgado em arrozal: diques de terra de 1,5 a 2 metros travam a maré, a chuva lava o sal época após época, e o campo produz durante décadas sem fertilizante sintético. O trabalho faz-se em grupos cooperativos de ajuda recíproca. O arroz não é só comida: é cerimónia, prestígio e identidade. O gado, símbolo de riqueza, reserva-se sobretudo para os funerais, o toca-choro. Desde meados dos anos 1980, o caju expandiu-se e mudou a economia das aldeias.</p>
+            <h4>Uma sociedade sem reis</h4>
+            <p>Não há reis nem chefes tradicionais: a autoridade vive nos grupos de idade e nos conselhos de anciãos, que decidem sobre terra, gado e casamentos. Os colonizadores chamaram-lhes «anarquistas» por não encontrarem um chefe a quem mandar. Hoje essa gerontocracia é contestada pelos mais novos — a igualdade balanta também se discute dentro de casa.</p>
+          </div>
+          <div>
+            <h4>As mulheres e o poder do dia a dia</h4>
+            <p>O trabalho de campo de Marina Temudo (2013–2016) documentou um poder feminino explícito e quotidiano: são as mulheres que gerem as reservas de arroz da família — e quem guarda o arroz, guarda a casa.</p>
+            <h4>Fanado: a passagem</h4>
+            <p>O fanado é a iniciação coletiva que marca a passagem dos rapazes à vida adulta e à responsabilidade na comunidade. O seu núcleo é secreto e sagrado: aqui contamos apenas a sua função social. Os detalhes internos não se publicam — pertencem a quem os vive.</p>
+            <h4>Religião e história</h4>
+            <p>A espiritualidade tradicional centra-se nos antepassados e nos espíritos locais (iran), com um ser supremo, Nhaala, descrito na literatura. Em 1984 surgiu o movimento profético Kiyang-yang, liderado pela profetisa Ntombikte. Na história do país, os balanta resistiram à islamização forçada e à colonização portuguesa, foram a espinha dorsal da luta de libertação do PAIGC — e, segundo uma tese muito citada, sentiram-se depois marginalizados no Estado independente.</p>
+            <h4>Valores</h4>
+            <ul>
+              <li>Igualdade e redistribuição: ninguém acumula sozinho.</li>
+              <li>Trabalho como identidade: quem trabalha a bolanha, é.</li>
+              <li>Solidariedade também na migração: quem sai, continua a pertencer.</li>
+              <li>Em tensão: o controlo dos anciãos sobre terra e casamento, questionado pela juventude.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="prep" style="margin-top:18px">Provérbios balanta: em preparação — sem coleção aberta fiável; recolhem-se com os anciãos</p>
       </article>
+
       <article class="ethnic">
-        <p class="order">2 · Em preparação</p>
+        <p class="order">2</p>
         <h3>Fula</h3>
-        <div class="tags"><span class="tag">Quem são</span><span class="tag">Onde vivem</span><span class="tag">Língua própria</span><span class="tag">Costumes</span><span class="tag">Trajes</span><span class="tag">Música</span><span class="tag">Comida</span><span class="tag">Provérbios</span></div>
-        <p class="prep">Em preparação — contado e revisto por pessoa dessa etnia</p>
+        <p class="meta">28,5% (2008) a cerca de 30% · Norte e nordeste: Gabú, Bafatá, Oio · Língua: pulaar</p>
+        <p>De origem pastoril, os fulas são o povo do gado: hoje há fulas nómadas, seminómadas, sedentários e urbanos — a mesma identidade em vidas muito diferentes. Maioritariamente muçulmanos sunitas.</p>
+        <p>O código de conduta <em>pulaaku</em> valoriza a modéstia, a paciência, a compaixão, a previdência e a dignidade. A forma local deste código fica <em>em preparação</em> até revisão de uma pessoa fula.</p>
       </article>
+
       <article class="ethnic">
-        <p class="order">3 · Em preparação</p>
-        <h3>Manjaco</h3>
-        <div class="tags"><span class="tag">Quem são</span><span class="tag">Onde vivem</span><span class="tag">Língua própria</span><span class="tag">Costumes</span><span class="tag">Trajes</span><span class="tag">Música</span><span class="tag">Comida</span><span class="tag">Provérbios</span></div>
-        <p class="prep">Em preparação — contado e revisto por pessoa dessa etnia</p>
-      </article>
-      <article class="ethnic">
-        <p class="order">4 · Em preparação</p>
+        <p class="order">3</p>
         <h3>Mandinga</h3>
-        <div class="tags"><span class="tag">Quem são</span><span class="tag">Onde vivem</span><span class="tag">Língua própria</span><span class="tag">Costumes</span><span class="tag">Trajes</span><span class="tag">Música</span><span class="tag">Comida</span><span class="tag">Provérbios</span></div>
-        <p class="prep">Em preparação — contado e revisto por pessoa dessa etnia</p>
+        <p class="meta">13% a 14,7% · Norte e nordeste: Bafatá e Gabú · Língua: mandinga</p>
+        <p>Herdeiros do império de Kaabu, que durante séculos governou grande parte do que hoje é a Guiné-Bissau. Maioritariamente muçulmanos sunitas.</p>
+        <p>A tradição oral é guardada pelos griots (jali), músicos e genealogistas, com instrumentos como a kora e o balafon — património regional mandé, ligado a Kaabu. A Carta do Manden, por vezes citada, é património dessa região mais vasta, não um documento da Guiné-Bissau.</p>
       </article>
+
       <article class="ethnic">
-        <p class="order">5 · Em preparação</p>
+        <p class="order">4</p>
+        <h3>Manjaco</h3>
+        <p class="meta">8,3% a 14% (intervalo instável) · Costa entre os rios Cacheu e Mansoa · Língua: manjaco</p>
+        <p>Povo da costa de Bassarel e Babok-Canchungo: arroz, vinho de palma e caju. Tem uma longa história de migração — Senegal, Gâmbia, França, Portugal — e os altares dos espíritos nas aldeias mantêm quem partiu ligado à terra.</p>
+        <p class="prep">Religião maioritária: em preparação — as fontes divergem</p>
+      </article>
+
+      <article class="ethnic">
+        <p class="order">5</p>
         <h3>Papel</h3>
-        <div class="tags"><span class="tag">Quem são</span><span class="tag">Onde vivem</span><span class="tag">Língua própria</span><span class="tag">Costumes</span><span class="tag">Trajes</span><span class="tag">Música</span><span class="tag">Comida</span><span class="tag">Provérbios</span></div>
-        <p class="prep">Em preparação — contado e revisto por pessoa dessa etnia</p>
+        <p class="meta">9,1% (2008) ou cerca de 7% — valor contestado · Ilha e península de Bissau, estuários do Geba, Biombo · Língua: papel</p>
+        <p>Donos tradicionais da terra onde hoje fica a capital: arroz de maré, comércio e canoas. O Reino de Bissau, papel, derrotou os portugueses em 1891, 1894 e 1904, e só foi absorvido em 1915. Não foram islamizados.</p>
       </article>
+
       <article class="ethnic">
-        <p class="order">6 · Em preparação</p>
+        <p class="order">6</p>
         <h3>Bijagó</h3>
-        <div class="tags"><span class="tag">Quem são</span><span class="tag">Onde vivem</span><span class="tag">Língua própria</span><span class="tag">Costumes</span><span class="tag">Trajes</span><span class="tag">Música</span><span class="tag">Comida</span><span class="tag">Provérbios</span></div>
-        <p class="prep">Em preparação — contado e revisto por pessoa dessa etnia</p>
+        <p class="meta">Grupo pequeno — percentagem exata em preparação · Arquipélago dos Bijagós, 88 ilhas · Língua: bijagó (bidyogo)</p>
+        <p>Vivem no único arquipélago deltaico ativo da costa atlântica africana: agricultura, pesca, marisco, palmeira e, hoje, algum ecoturismo. Os clãs matrilineares e a forte autoridade das mulheres são muito estudados — mas «matriarcado provado» é exagero; a questão continua em debate. Okinka Pampa, rainha e sacerdotisa de Orango (cerca de 1910–1930), é lembrada por reformas atribuídas à sua autoridade.</p>
+        <p>A ilha sagrada de Poilão protege a tartaruga-verde. O arquipélago é Reserva da Biosfera da UNESCO desde 1996 e, em 2025, tornou-se o primeiro sítio natural do país classificado Património Mundial. Sem romantizar: as canoas de mar alto bijagós, com dezenas de remadores, destruíram uma força portuguesa em 1535 e o controlo colonial só chegou em 1936/37 — e, ao mesmo tempo, houve participação bijagó nas razias para o comércio de escravos.</p>
+        <p class="prep">Provérbios bijagós: em preparação — recolhem-se com os anciãos</p>
       </article>
+
       <article class="ethnic">
-        <p class="order">7 · Em preparação</p>
-        <h3>Beafada</h3>
-        <div class="tags"><span class="tag">Quem são</span><span class="tag">Onde vivem</span><span class="tag">Língua própria</span><span class="tag">Costumes</span><span class="tag">Trajes</span><span class="tag">Música</span><span class="tag">Comida</span><span class="tag">Provérbios</span></div>
-        <p class="prep">Em preparação — contado e revisto por pessoa dessa etnia</p>
-      </article>
-      <article class="ethnic">
-        <p class="order">8 · Em preparação</p>
+        <p class="order">7</p>
         <h3>Felupe</h3>
-        <div class="tags"><span class="tag">Quem são</span><span class="tag">Onde vivem</span><span class="tag">Língua própria</span><span class="tag">Costumes</span><span class="tag">Trajes</span><span class="tag">Música</span><span class="tag">Comida</span><span class="tag">Provérbios</span></div>
-        <p class="prep">Em preparação — contado e revisto por pessoa dessa etnia</p>
+        <p class="meta">Grupo pequeno — percentagem exata em preparação · Noroeste, São Domingos, junto à Casamansa · Língua: ejamat</p>
+        <p>Mestres do arroz de mangal, como os balanta. Na cultura felupe, o arroz sagrado não se vende: guarda-se para as cerimónias. A ética do trabalho e o arroz como centro da vida foram documentados por Joanna Davidson em <em>Sacred Rice</em> (2015).</p>
       </article>
+
       <article class="ethnic">
-        <p class="order">9 · Em preparação</p>
+        <p class="order">8</p>
         <h3>Mancanha</h3>
-        <div class="tags"><span class="tag">Quem são</span><span class="tag">Onde vivem</span><span class="tag">Língua própria</span><span class="tag">Costumes</span><span class="tag">Trajes</span><span class="tag">Música</span><span class="tag">Comida</span><span class="tag">Provérbios</span></div>
-        <p class="prep">Em preparação — contado e revisto por pessoa dessa etnia</p>
+        <p class="meta">Grupo pequeno — percentagem exata em preparação · Bula e Có, região de Cacheu · Língua: mancanha, aparentada com manjaco e papel</p>
+        <p>Povo do caju, organizado em hierarquia sob o chefe de Bula. Maioritariamente católicos, mantendo práticas tradicionais, e com a educação muito valorizada.</p>
       </article>
+
       <article class="ethnic">
-        <p class="order">10 · Em preparação</p>
-        <h3>Nalu e outros grupos</h3>
-        <div class="tags"><span class="tag">Quem são</span><span class="tag">Onde vivem</span><span class="tag">Língua própria</span><span class="tag">Costumes</span><span class="tag">Trajes</span><span class="tag">Música</span><span class="tag">Comida</span><span class="tag">Provérbios</span></div>
-        <p class="prep">Em preparação — contado e revisto por pessoa dessa etnia</p>
+        <p class="order">9</p>
+        <h3>Beafada</h3>
+        <p class="meta">Grupo pequeno — percentagem exata em preparação · Língua: beafada (biafada)</p>
+        <p>Um dos povos antigos da costa. Para além do essencial, preferimos não publicar o que ainda não confirmámos com quem é beafada.</p>
+        <p class="prep">Em preparação — contado e revisto por pessoa beafada</p>
+      </article>
+
+      <article class="ethnic">
+        <p class="order">10</p>
+        <h3>Nalu</h3>
+        <p class="meta">Grupo pequeno — percentagem exata em preparação · Costa sul, Tombali e Cacine · Língua: nalu</p>
+        <p>Especialistas da pesca em Kassumba, também do caju, com cooperação antiga com os povos vizinhos. A conversão recente ao islão convive com uma cosmologia própria, sincrética.</p>
+      </article>
+
+      <article class="ethnic">
+        <p class="order">11 · Grupos mais pequenos</p>
+        <h3>Mansoanca, saracule, sosso, landuma, balanta mané</h3>
+        <p>Cada um merece página própria e honesta, mesmo que pequena — nunca escondidos num «outros» genérico. À medida que houver quem conte e reveja, cada nome ganha o seu lugar aqui.</p>
+        <p class="prep">Em preparação — um a um, com pessoas de cada grupo</p>
       </article>
     </div>
-    <p class="fineprint">Os grupos mais pequenos são nomeados um a um à medida que houver quem os conte — nunca escondidos num «outros» genérico. Cada página terá autor e revisor daquela etnia, nomeados.</p>
+    <p class="fineprint">Regra da casa: percentagens únicas, religião atual de cada grupo, detalhes de iniciações, grafias e quaisquer palavras nas línguas próprias ficam <strong>em preparação</strong> até uma pessoa dessa etnia rever. Nomear com cuidado já é respeitar.</p>
   </div>
 </section>
 
@@ -736,37 +792,32 @@
   <div class="wrap">
     <p class="kicker">Guiné-Bissau · cultura viva</p>
     <h2 id="cultura-titulo">A cultura como ela se vive</h2>
-    <p class="lede" style="margin-top:14px">Não é África de postal. É a comida feita em família, o ritmo com nome e ocasião, o mercado onde o kriol se ouve a sério — contado por quem lá vive.</p>
+    <p class="lede" style="margin-top:14px">Não é África de postal. É o arroz que se trabalha em conjunto, as associações de mulheres que seguram as famílias, a música com nome e ocasião — contado com fontes, e revisto por quem lá vive.</p>
     <div class="culture-grid">
       <article class="culture-card">
-        <h3>Comida</h3>
-        <p>Arroz com peixe, caldo de mancarra, o caju e a sua época — e como se come em família, à volta do mesmo prato.</p>
-        <p class="prep">Em preparação</p>
+        <h3>O arroz no centro</h3>
+        <p>Da bolanha balanta ao arroz sagrado felupe que não se vende: o arroz é comida, cerimónia, prestígio e identidade. Quem entende o arroz, entende meio país.</p>
       </article>
       <article class="culture-card">
-        <h3>Música e dança</h3>
-        <p>Gumbe, tina, kussundé e os outros ritmos — cada um com a etnia e a ocasião nomeadas, nunca «música africana» em geral.</p>
-        <p class="prep">Em preparação</p>
+        <h3>Mandjuandades</h3>
+        <p>Associações de ajuda mútua, sobretudo de mulheres, que juntam poupanças, trabalho e apoio nos momentos grandes da vida — casamento, doença, funeral. É a segurança social que o povo inventou.</p>
       </article>
       <article class="culture-card">
-        <h3>Trajes</h3>
-        <p>O pano e os trajes de cada etnia: quando se vestem, porquê, e o que dizem de quem os veste.</p>
-        <p class="prep">Em preparação</p>
+        <h3>Gumbé e os ritmos com nome</h3>
+        <p>O gumbé é o ritmo que atravessa o país; cada etnia tem os seus, com ocasião própria — nunca «música africana» em geral. Cada ritmo entra aqui com a etnia e a ocasião nomeadas.</p>
+        <p class="prep">Detalhes por ritmo: em preparação</p>
       </article>
       <article class="culture-card">
-        <h3>Mercados e trabalho</h3>
-        <p>O mercado de Bandim, a pesca, os arrozais e o caju — o trabalho que sustenta o país e as palavras que nascem dele.</p>
-        <p class="prep">Em preparação</p>
+        <h3>Grupos de idade</h3>
+        <p>Quem nasce na mesma época cresce, trabalha e responde junto — nos arrozais balanta, os grupos de idade são a espinha da organização social, da juventude à velhice.</p>
       </article>
       <article class="culture-card">
-        <h3>Lugares</h3>
-        <p>Bissau, Cacheu e a sua história, o arquipélago dos Bijagós e as tabancas — lugares com nome, não cenários.</p>
-        <p class="prep">Em preparação</p>
+        <h3>Os anciãos, arquivo vivo</h3>
+        <p>Memória, mediação de conflitos e conselho: os mais velhos guardam a história que não está nos livros. Também o seu controlo sobre terra e casamento é hoje contestado pelos novos — as duas coisas são verdade.</p>
       </article>
       <article class="culture-card">
-        <h3>Provérbios e histórias</h3>
-        <p>Um mais velho conta, com consentimento e respeito, antes que as histórias se percam com quem as guarda.</p>
-        <p class="prep">Em preparação</p>
+        <h3>Convivência religiosa</h3>
+        <p>Islão, cristianismo e espiritualidades tradicionais dos antepassados convivem no mesmo país — e muitas vezes na mesma família. Com tensões reais, sem o postal da harmonia perfeita.</p>
       </article>
     </div>
   </div>
@@ -778,15 +829,83 @@
     <div>
       <p class="kicker">Guiné-Bissau · história</p>
       <h2 id="historia-gb-titulo">História, sem romantizar</h2>
-      <p class="lede" style="margin-top:14px">Saber quem és inclui saber o que aconteceu — o orgulho e a ferida. Cada tema revisto por quem conhece a história, com nome.</p>
+      <p class="lede" style="margin-top:14px">Saber quem és inclui saber o que aconteceu — o orgulho e a ferida. Datas e factos com fontes no fim da página; onde os historiadores divergem, dizemos que divergem.</p>
     </div>
     <div class="timeline">
-      <div class="moment"><div class="num">1</div><div><h3>Antes dos portugueses</h3><p>Quem vivia nesta terra, os povos e os reinos que cá estavam muito antes de qualquer caravela.</p></div></div>
-      <div class="moment"><div class="num">2</div><div><h3>Cacheu e o comércio de escravos</h3><p>A chegada portuguesa e o que ela custou, dito com verdade e sem eufemismos.</p></div></div>
-      <div class="moment"><div class="num">3</div><div><h3>Amílcar Cabral e a libertação</h3><p>A luta que fez da Guiné-Bissau a primeira colónia portuguesa a declarar a independência, em 1973.</p></div></div>
-      <div class="moment"><div class="num">4</div><div><h3>Depois da independência</h3><p>O país que se construiu a seguir, com as conquistas e as dificuldades reais.</p></div></div>
-      <div class="moment"><div class="num">5</div><div><h3>A diáspora</h3><p>Quem saiu, quem ficou — e a geração nascida longe, com fome de raízes, para quem a Djunta existe.</p></div></div>
+      <div class="moment"><div class="num">1</div><div><h3>Antes dos portugueses: os povos da costa</h3><p>Balanta, papel, manjaco, beafada e outros povos do arroz de mangal viviam em populações densas, sem Estado central — organizados por aldeias, clãs e grupos de idade.</p></div></div>
+      <div class="moment"><div class="num">2</div><div><h3>Séculos XIII–1867: o império de Kaabu</h3><p>Federação mandinga herdeira do império do Mali, com capital em Kansala, governou o interior durante séculos, até cair em 1867.</p></div></div>
+      <div class="moment"><div class="num">3</div><div><h3>1446/47: o primeiro contacto, e a violência</h3><p>Nuno Tristão foi morto ao tentar capturar pessoas para escravizar. A relação com a Europa nasceu, desde o primeiro dia, marcada pela caça a gente.</p></div></div>
+      <div class="moment"><div class="num">4</div><div><h3>1588: Cacheu e o comércio de escravos</h3><p>Cacheu fortificada tornou-se entreposto do tráfico: dezenas de milhares de pessoas foram levadas para Cabo Verde e para as Américas. É uma ferida com nome e lugar.</p></div></div>
+      <div class="moment"><div class="num">5</div><div><h3>1879–1937: a conquista tardia e dura</h3><p>A Guiné separou-se administrativamente de Cabo Verde em 1879, mas o domínio real foi lento: o Reino de Bissau (papel) só foi absorvido em 1915, os Bijagós em 1936/37. As campanhas de «pacificação» de 1913–1915, com Teixeira Pinto, deixaram destruição e recrutamento forçado. Depois vieram o imposto de palhota, o recrutamento forçado até aos anos 1960 e o amendoim de cultivo obrigatório.</p></div></div>
+      <div class="moment"><div class="num">6</div><div><h3>19 de setembro de 1956: nasce o PAIGC</h3><p>Amílcar Cabral e companheiros fundam o Partido Africano para a Independência da Guiné e Cabo Verde.</p></div></div>
+      <div class="moment"><div class="num">7</div><div><h3>3 de agosto de 1959: Pidjiguiti</h3><p>Estivadores em greve foram baleados no porto de Pidjiguiti, em Bissau. O número de mortos é contestado — entre 25 e 50. O massacre convenceu muitos de que a independência não viria por via pacífica.</p></div></div>
+      <div class="moment"><div class="num">8</div><div><h3>23 de janeiro de 1963: a luta armada</h3><p>Começa a guerra de libertação. Nas zonas libertadas, o PAIGC abriu escolas e postos de saúde — e reservou às mulheres dois de cada cinco lugares políticos.</p></div></div>
+      <div class="moment"><div class="num">9</div><div><h3>20 de janeiro de 1973: Cabral assassinado</h3><p>Amílcar Cabral foi morto em Conacri, meses antes da independência. O envolvimento da PIDE continua contestado pelos historiadores.</p></div></div>
+      <div class="moment"><div class="num">10</div><div><h3>24 de setembro de 1973: independência declarada</h3><p>Em Madina do Boé, a independência foi declarada ainda durante a guerra — é esta a data celebrada como Dia da Independência. Portugal só a reconheceu a 10 de setembro de 1974, depois da sua própria revolução.</p></div></div>
+      <div class="moment"><div class="num">11</div><div><h3>Depois: conquistas e sobressaltos</h3><p>Em 1980, o golpe de Nino Vieira pôs fim ao projeto de unidade Guiné–Cabo Verde. Em 1994 houve as primeiras eleições multipartidárias. A guerra civil de 1998–1999, os golpes de 2003 e 2012 e o assassinato de Vieira em 2009 marcam um caminho difícil — contado aqui sem enfeites. O estado político atual só entra nesta página depois de reverificado.</p></div></div>
+      <div class="moment"><div class="num">12</div><div><h3>A diáspora</h3><p>Quem saiu, quem ficou — e a geração nascida longe, com fome de raízes, para quem a Djunta existe.</p></div></div>
     </div>
+  </div>
+</section>
+
+<!-- FERIADOS E DIAS FESTIVOS -->
+<section class="culture" id="feriados" aria-labelledby="feriados-titulo">
+  <div class="wrap">
+    <p class="kicker">Guiné-Bissau · o ano do povo</p>
+    <h2 id="feriados-titulo">Feriados e dias festivos</h2>
+    <p class="lede" style="margin-top:14px">Os dias em que o país pára — para lembrar, para rezar e para festejar. As festas muçulmanas e o Carnaval mudam de data todos os anos; as datas fixas são as da memória nacional.</p>
+    <div class="holidays">
+      <article class="holiday"><p class="date">1 de janeiro</p><h3>Ano Novo</h3><p>O país entra no ano novo em família.</p></article>
+      <article class="holiday"><p class="date">20 de janeiro</p><h3>Dia dos Heróis Nacionais</h3><p>Na data do assassinato de Amílcar Cabral (1973): memória de quem deu a vida pela independência.</p></article>
+      <article class="holiday"><p class="date">Fevereiro / março · móvel</p><h3>Carnaval de Bissau</h3><p>A grande festa nacional: máscaras gigantes de papel machê, feitas à mão nos bairros, desfilam pela Avenida Amílcar Cabral entre tambores e dança.</p></article>
+      <article class="holiday"><p class="date">Móvel · fim do Ramadão</p><h3>Korité</h3><p>O Eid al-Fitr: a festa que quebra o jejum do Ramadão, celebrada pelas comunidades muçulmanas — e partilhada com vizinhos de outras fés.</p></article>
+      <article class="holiday"><p class="date">Março / abril · móvel</p><h3>Domingo de Páscoa</h3><p>A Páscoa cristã, celebrada pelas comunidades católicas e protestantes.</p></article>
+      <article class="holiday"><p class="date">1 de maio</p><h3>Dia do Trabalhador</h3><p>O dia internacional de quem trabalha.</p></article>
+      <article class="holiday"><p class="date">Móvel</p><h3>Tabaski</h3><p>O Eid al-Adha, festa do sacrifício: partilha de carne com a família e com quem tem menos.</p></article>
+      <article class="holiday main"><p class="date">24 de setembro</p><h3>Dia da Independência</h3><p>O dia maior do país: a declaração de independência em Madina do Boé, em 1973, ainda durante a guerra de libertação.</p></article>
+      <article class="holiday"><p class="date">25 de dezembro</p><h3>Natal</h3><p>O Natal cristão, em família.</p></article>
+    </div>
+    <p class="fineprint">Em reposição / por confirmar: depois de um decreto de 2023, o estatuto de feriado do 23 de janeiro (início da luta armada), do 8 de março (Dia da Mulher) e do 3 de agosto (Pidjiguiti) ficou incerto. Marcamos os três como <strong>em preparação</strong> até confirmação oficial — são datas de memória viva, feriado ou não.</p>
+  </div>
+</section>
+
+<!-- VALORES E PROVÉRBIOS -->
+<section id="valores" aria-labelledby="valores-titulo">
+  <div class="wrap">
+    <p class="kicker">Guiné-Bissau · como o povo pensa</p>
+    <h2 id="valores-titulo">Valores e provérbios</h2>
+    <p class="lede" style="margin-top:14px">Um povo diz quem é nos provérbios que repete aos filhos. Os que seguem estão só em português, na tradução publicada da recolha de Hildo Honório do Couto (217 provérbios crioulo-guineenses). A interpretação de cada um fica <strong>em preparação</strong> até revisão guineense — provérbio sem o seu contexto é meia verdade. As versões na língua original entram depois, revistas por falantes.</p>
+    <ul class="proverbs">
+      <li>«Uma mão sozinha não bate palmas.»</li>
+      <li>«Comida na panela não tem dono.»</li>
+      <li>«Na nossa conversa, não ponhas a boca, põe o ouvido.»</li>
+      <li>«Quem tem boca não se perde no caminho.»</li>
+      <li>«O ancião é um pote de remédios.»</li>
+      <li>«Um ancião acocorado vê mais longe do que um menino em pé.»</li>
+      <li>«Conselho de anciã é remédio.»</li>
+      <li>«A verdade é como a malagueta: arde.»</li>
+      <li>«O camaleão diz que andar depressa não importa; o importante é chegar.»</li>
+      <li>«Quem quer peixe tem de molhar o traseiro na água.»</li>
+      <li>«Saco vazio não fica em pé.»</li>
+    </ul>
+    <div class="culture-grid">
+      <article class="culture-card"><h3>Ajuda mútua</h3><p>Nas bolanhas, ninguém trabalha sozinho: grupos de trabalho recíproco e mandjuandades fazem a força de quem tem pouco.</p></article>
+      <article class="culture-card"><h3>Hospitalidade</h3><p>Comida partilhada e porta aberta: quem chega, come. A panela, como diz o provérbio, não tem dono.</p></article>
+      <article class="culture-card"><h3>Tradição oral</h3><p>Antes dos livros, a palavra: griots, anciãos e provérbios são o arquivo onde a história se guarda e se transmite.</p></article>
+    </div>
+    <div class="cabral">
+      <p class="kicker" style="color:var(--gold-light)">O pensamento de Amílcar Cabral</p>
+      <blockquote>«A libertação nacional é necessariamente um ato de cultura.»</blockquote>
+      <p>— Amílcar Cabral, Universidade de Syracuse, 1970. Para Cabral, libertar um povo era também devolver-lhe a cultura: o «regresso à fonte», às raízes próprias. Falou do «suicídio de classe» de quem tem privilégios e escolhe o povo (Havana, 1966) e defendeu, em 1971, que as mulheres tinham de ser livres — não depois da independência, durante a luta.</p>
+    </div>
+    <h3 style="font-size:24px;margin-top:44px">Fontes desta página</h3>
+    <ul class="sources">
+      <li>Composição étnica e história geral: <a href="https://minorityrights.org/country/guinea-bissau/">Minority Rights Group — Guinea-Bissau</a> (estimativas de 2008) e <a href="https://www.britannica.com/topic/history-of-Guinea-Bissau">Encyclopaedia Britannica — History of Guinea-Bissau</a>.</li>
+      <li>Balanta: literatura antropológica citada no texto (Marina Temudo, trabalho de campo 2013–2016) e <a href="https://pt.wikipedia.org/wiki/Balantas">Balantas — Wikipédia em português</a>.</li>
+      <li>Provérbios: recolha de Hildo Honório do Couto, 217 provérbios crioulo-guineenses, tradução portuguesa publicada — <a href="https://blogueforanadaevaotres.blogspot.com/2023/03/guine-6174-p24140-blogues-da-nossa.html">arquivo da recolha</a>.</li>
+      <li>Felupe: Joanna Davidson, <em>Sacred Rice</em> (2015). Bijagós: UNESCO, Reserva da Biosfera (1996) e Património Mundial natural (2025).</li>
+      <li>Regra editorial: fontes e datas à vista; o que não tem revisão de uma pessoa da própria etnia fica marcado «em preparação». Se errarmos, corrigimos publicamente.</li>
+    </ul>
   </div>
 </section>
 
@@ -976,31 +1095,6 @@
   });
   showStep("pais");
 
-  /* Flashcards */
-  document.querySelectorAll(".flash").forEach(function(card){
-    card.addEventListener("click", function(){
-      var on = card.classList.toggle("revealed");
-      card.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-  });
-
-  /* Quiz (exemplo de lição na secção da Guiné-Bissau) */
-  document.querySelectorAll(".quiz").forEach(function(quiz){
-    var feedback = quiz.querySelector(".quiz-feedback");
-    quiz.querySelectorAll(".quiz-opt").forEach(function(opt){
-      opt.addEventListener("click", function(){
-        quiz.querySelectorAll(".quiz-opt").forEach(function(o){ o.classList.remove("correct","wrong"); });
-        if (opt.getAttribute("data-correct") === "true") {
-          opt.classList.add("correct");
-          feedback.textContent = "Certo. E responde-se: “N sta bon” — estou bem. É assim, frase a frase, que a barreira cai.";
-        } else {
-          opt.classList.add("wrong");
-          feedback.textContent = "Não é essa — tenta outra vez. Pensa numa saudação do dia a dia.";
-        }
-      });
-    });
-  });
-
   /* Ajudar / Ensinar / Testar (apenas visual) */
   var helpMsgs = {
     ajudar: "Obrigada. Cada partilha ajuda a Djunta a chegar a outra família, outra pessoa à procura das suas raízes.",
@@ -1035,8 +1129,8 @@
     guine: "Djunta — Guiné-Bissau",
     "cabo-verde": "Djunta — Cabo Verde"
   };
-  var gbSubs = ["guine","kriol","lingua","etnias","cultura","historia","fundadora"];
-  var homeSubs = ["inicio","pilares","origens","guine","kriol","lingua","etnias","cultura","historia","fundadora","principios","ajudar"];
+  var gbSubs = ["guine","kriol","lingua","etnias","cultura","historia","feriados","valores","fundadora"];
+  var homeSubs = ["inicio","pilares","origens","guine","kriol","lingua","etnias","cultura","historia","feriados","valores","fundadora","principios","ajudar"];
 
   function parse(){
     var h = window.location.hash || "";
